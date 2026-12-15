@@ -115,35 +115,58 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
 .tab[aria-selected="true"] .cnt{color:#dbe5ff;}
 
+/* ---------- category quick filter ---------- */
+.catbar{
+  display:flex;gap:8px;overflow-x:auto;
+  margin:0 -16px;padding:2px 16px 10px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.catbar::-webkit-scrollbar{display:none;}
+.catbar[hidden]{display:none;}
+.cat{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:14px;font-weight:700;white-space:nowrap;
+}
+.cat .cnt{font-size:12px;font-weight:800;color:var(--muted);}
+.cat[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cat[aria-pressed="true"] .cnt{color:#dbe5ff;}
+.cat:active{background:#f2f4f9;}
+.cat[aria-pressed="true"]:active{background:#2450cd;}
+
 /* ---------- list ---------- */
 .section-title{
-  font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.2px;
-  margin:16px 4px 8px;display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.1px;
+  margin:18px 2px 8px;display:flex;align-items:center;gap:7px;
 }
+.section-title .sec-ico{font-size:15px;line-height:1;filter:saturate(.9);}
+#list > .section-title:first-child{margin-top:4px;}
 .card{
-  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto;
+  gap:12px;align-items:center;width:100%;text-align:left;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:12px;margin-bottom:10px;box-shadow:var(--shadow);
+  padding:11px 13px;margin-bottom:8px;box-shadow:var(--shadow);min-height:78px;
 }
-.card:active{background:#fcfcfe;}
+.card:active{background:#f6f8fd;}
 .card.is-used{background:#fafbfd;}
 .card.is-used .card-title{color:var(--muted);}
 .thumb{
-  width:64px;height:64px;border-radius:12px;flex:0 0 auto;overflow:hidden;
+  width:52px;height:52px;border-radius:12px;overflow:hidden;
   background:#f1f3f8;border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:24px;color:#a8b0c0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#a8b0c0;
 }
 .thumb img{width:100%;height:100%;object-fit:cover;}
 .card.is-used .thumb img{opacity:.55;}
-.card-main{flex:1 1 auto;min-width:0;}
-.card-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;}
+.card-main{min-width:0;}
 .card-title{
-  font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.2px;
+  font-size:16px;font-weight:700;line-height:1.32;letter-spacing:-.3px;color:var(--ink);
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   word-break:keep-all;
 }
-.card-sub{font-size:12.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.card-meta{font-size:12.5px;color:var(--ink-2);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.card-sub{font-size:12.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-meta{font-size:12.5px;color:var(--ink-2);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto;}
+.card-right .badge{height:30px;padding:0 11px;font-size:13px;}
 .card-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
 .mini{
   padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;
@@ -368,6 +391,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div>
 
+  <div class="catbar" id="catbar" aria-label="분류 빠른 필터" hidden></div>
+
   <div class="tabs" id="tabs" role="tablist" aria-label="상태 필터">
     <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt" data-cnt="all">0</span></button>
     <button class="tab" type="button" role="tab" data-filter="avail" aria-selected="false">사용가능 <span class="cnt" data-cnt="avail">0</span></button>
@@ -414,6 +439,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       </label>
       <label class="field"><span>브랜드 / 사용처 (선택)</span>
         <input id="fBrand" type="text" autocomplete="off" placeholder="예: 스타벅스">
+      </label>
+      <label class="field"><span>분류</span>
+        <select id="fCategory"></select>
+        <small id="catHint">브랜드와 상품명으로 자동 분류해요.</small>
       </label>
       <label class="field"><span>쿠폰번호 / 바코드 번호</span>
         <input id="fCode" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1234 5678 9012 3456">
@@ -556,6 +585,44 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     { d: 30, label: '30일 전' }
   ];
 
+  // 항목(분류) — 첫 화면에서 이 순서대로 묶어 보여 줍니다.
+  var CATEGORIES = [
+    { key: 'cafe', label: '카페·음료', icon: '☕', words: [
+      '스타벅스', '메가커피', '메가mgc', '메가엠지씨', '컴포즈', '투썸', '이디야', '커피',
+      '카페', '라떼', '아메리카노', '빽다방', '폴바셋', '할리스', '파스퀴찌', '커피빈',
+      '엔제리너스', '탐앤탐스', '더벤티', '에이드', '스무디', '주스', '티라떼', '콜드부루'
+    ] },
+    { key: 'movie', label: '영화·문화', icon: '🎬', words: [
+      '롯데시네마', 'cgv', '메가박스', '영화', '시네마', '영화관', '공연', '뮤지컬',
+      '콘서트', '전시', '문화', '예매', '티켓', '롯데월드', '에버랜드', '놀이공원'
+    ] },
+    { key: 'fuel', label: '주유·세차·차량', icon: '⛽', words: [
+      'gs칼텍스', 'sk에너지', 's-oil', '오일뱅크', '주유', '세차', '주유소', '오토',
+      '자동차', '타이어', '정비', '주차', '충전', '블루핸즈', '스피드메이트'
+    ] },
+    { key: 'pay', label: '페이·포인트·상품권', icon: '💳', words: [
+      '네이버페이', '카카오페이', '토스', '페이코', '포인트', '상품권', '기프티콘',
+      '컬쳐랜드', '해피머니', '북앤라이프', 'ssg머니', 'l.point', '엘포인트', '캐시백',
+      '리워드', 'mistplay', '페이', '머니'
+    ] },
+    { key: 'mart', label: '편의점·마트', icon: '🏪', words: [
+      'cu', 'gs25', '세븐일레븐', '이마트24', '편의점', '이마트', '홈플러스', '롯데마트',
+      '코스트코', '노브랜드', '마트', '하나로마트'
+    ] },
+    { key: 'food', label: '외식·간식', icon: '🍽️', words: [
+      '배스킨', '치킨', '버거', '피자', 'bhc', '교촌', '도미노', '맘스터치', '서브웨이',
+      '김밥', '분식', '베이커리', '파리바게뜨', '뚜레쥬르', '던킨', '크리스피', '식당',
+      '외식', '샐러드', '떡볶이', '맥도날드', '롯데리아', 'kfc', '디저트'
+    ] },
+    { key: 'shop', label: '쇼핑·뷰티', icon: '🛍️', words: [
+      '올리브영', '다이소', '무신사', '쿠팡', '11번가', '마켓컬리', '백화점', '아울렛',
+      '유니클로', '화장품', '쇼핑', '스토어', '면세점'
+    ] },
+    { key: 'etc', label: '기타', icon: '🎟️', words: [] }
+  ];
+  var CAT_BY_KEY = {};
+  for (var _ci = 0; _ci < CATEGORIES.length; _ci++) CAT_BY_KEY[CATEGORIES[_ci].key] = CATEGORIES[_ci];
+
   /* =========================================================
      1. 상태
      ========================================================= */
@@ -565,6 +632,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       reminders: [1, 3, 7],
       splitAlarms: false,
       filter: 'all',
+      category: '',
       query: ''
     },
     storage: {
@@ -680,6 +748,52 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       if (state.items[i].id === id) return state.items[i];
     }
     return null;
+  }
+
+  /* ---------- 분류(항목) 판별 ---------- */
+  function isLatinWord(w) { return /^[a-z0-9][a-z0-9 .\-]*$/.test(w); }
+  function hasWord(hay, w) {
+    if (!hay || !w) return false;
+    if (!isLatinWord(w)) return hay.indexOf(w) >= 0;
+    var i = hay.indexOf(w);
+    while (i >= 0) {
+      var before = i === 0 ? '' : hay.charAt(i - 1);
+      var after = hay.charAt(i + w.length);
+      if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+      i = hay.indexOf(w, i + 1);
+    }
+    return false;
+  }
+  // 브랜드(가중치 2) → 상품명(가중치 1) 순으로 단어를 찾아 가장 잘 맞는 분류를 고릅니다.
+  function detectCategory(it) {
+    if (!it) return 'etc';
+    var brand = String(it.brand || '').toLowerCase();
+    var title = String(it.title || '').toLowerCase();
+    var best = '', bestScore = 0;
+    for (var c = 0; c < CATEGORIES.length; c++) {
+      var words = CATEGORIES[c].words;
+      var score = 0;
+      for (var w = 0; w < words.length; w++) {
+        if (brand && hasWord(brand, words[w])) { score = 2; break; }
+        if (title && hasWord(title, words[w]) && score < 1) score = 1;
+      }
+      if (score > bestScore) { bestScore = score; best = CATEGORIES[c].key; }
+    }
+    return best || 'etc';
+  }
+  function catOf(it) {
+    var k = it && it.category;
+    if (k && CAT_BY_KEY[k]) return k;
+    return detectCategory(it);
+  }
+  function catIndex(key) {
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].key === key) return i;
+    }
+    return CATEGORIES.length;
+  }
+  function catLabel(key) {
+    return (CAT_BY_KEY[key] || CAT_BY_KEY.etc).label;
   }
 
   /* =========================================================
@@ -1039,6 +1153,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       id: it.id || uid(),
       title: it.title || '이름 없는 기프티콘',
       brand: it.brand || '',
+      category: (it.category && CAT_BY_KEY[it.category]) ? it.category : '',
       code: digitsOnly(it.code || ''),
       expiry: parseYMD(it.expiry) ? it.expiry : '',
       amountTotal: (it.amountTotal === 0 || it.amountTotal) ? +it.amountTotal : null,
@@ -1362,12 +1477,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   }
 
   function buildCard(it) {
-    var dd = ddayOf(it);
+    var cat = CAT_BY_KEY[catOf(it)] || CAT_BY_KEY.etc;
     var card = el('article', 'card' + (it.used ? ' is-used' : ''));
     card.setAttribute('data-id', it.id);
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', it.title + ' 상세 보기');
+    card.setAttribute('aria-label', it.title + ' · ' + cat.label + ' 상세 보기');
 
     var thumb = el('div', 'thumb');
     if (it.photo) {
@@ -1377,50 +1492,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       img.loading = 'lazy';
       thumb.appendChild(img);
     } else {
-      thumb.textContent = '🎟️';
+      thumb.textContent = cat.icon;
     }
     card.appendChild(thumb);
 
     var main = el('div', 'card-main');
-    var top = el('div', 'card-top');
-    var title = el('h3', 'card-title', it.title);
-    top.appendChild(title);
-    top.appendChild(badgeFor(it));
-    main.appendChild(top);
+    main.appendChild(el('h3', 'card-title', it.title));
 
     var subParts = [];
     if (it.brand) subParts.push(it.brand);
-    if (it.code) subParts.push(groupCode(it.code));
-    if (!subParts.length) subParts.push('번호 없음');
+    subParts.push(fmtDate(it.expiry) + ' 까지');
     main.appendChild(el('p', 'card-sub', subParts.join(' · ')));
 
-    var meta = el('div', 'card-meta');
-    meta.appendChild(el('span', '', fmtDate(it.expiry) + ' 까지'));
     if (it.amountTotal != null) {
+      var meta = el('div', 'card-meta');
       meta.appendChild(el('span', 'badge badge-soft', '잔액 ' + num(it.amountLeft) + '원'));
+      main.appendChild(meta);
     }
-    if (it.memo) meta.appendChild(el('span', 'badge badge-soft', it.memo.length > 18 ? it.memo.slice(0, 18) + '…' : it.memo));
-    main.appendChild(meta);
-
-    var acts = el('div', 'card-actions');
-    var bUse = el('button', 'mini' + (it.used ? '' : ' primary'), it.used ? '사용 취소' : '사용 완료');
-    bUse.type = 'button';
-    bUse.setAttribute('data-act', 'toggle');
-    acts.appendChild(bUse);
-
-    if (it.amountTotal != null || !it.used) {
-      var bBal = el('button', 'mini', '잔액 차감');
-      bBal.type = 'button';
-      bBal.setAttribute('data-act', 'balance');
-      acts.appendChild(bBal);
-    }
-    var bIcs = el('button', 'mini', '알림');
-    bIcs.type = 'button';
-    bIcs.setAttribute('data-act', 'ics');
-    acts.appendChild(bIcs);
-    main.appendChild(acts);
-
     card.appendChild(main);
+
+    var right = el('div', 'card-right');
+    right.appendChild(badgeFor(it));
+    card.appendChild(right);
     return card;
   }
 
@@ -1432,6 +1525,54 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       h.appendChild(b);
     }
     return h;
+  }
+
+  function catHead(cat, count) {
+    var h = el('div', 'section-title');
+    h.appendChild(el('span', 'sec-ico', cat.icon));
+    h.appendChild(el('span', 'sec-name', cat.label));
+    h.appendChild(el('span', 'badge badge-soft', String(count)));
+    return h;
+  }
+
+  function catChip(key, label, count, on) {
+    var b = el('button', 'cat');
+    b.type = 'button';
+    b.setAttribute('data-cat', key);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.appendChild(document.createTextNode(label + ' '));
+    b.appendChild(el('span', 'cnt', String(count)));
+    return b;
+  }
+
+  function renderCatBar(base) {
+    var bar = $('catbar');
+    if (!bar) return;
+    while (bar.firstChild) bar.removeChild(bar.firstChild);
+    if (!state.items.length) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var counts = {};
+    for (var i = 0; i < base.length; i++) {
+      var k = catOf(base[i]);
+      counts[k] = (counts[k] || 0) + 1;
+    }
+    var sel = state.settings.category || '';
+    bar.appendChild(catChip('', '전체', base.length, !sel));
+    for (var c = 0; c < CATEGORIES.length; c++) {
+      var key = CATEGORIES[c].key;
+      var n = counts[key] || 0;
+      if (!n && key !== sel) continue;
+      bar.appendChild(catChip(key, CATEGORIES[c].label, n, key === sel));
+    }
+    return counts;
+  }
+
+  function statusMatch(it, filter) {
+    var n = daysUntil(it.expiry);
+    if (filter === 'avail') return !it.used && (n === null || n >= 0);
+    if (filter === 'soon') return !it.used && n !== null && n >= 0 && n <= SOON_DAYS;
+    if (filter === 'used') return !!it.used;
+    return true;
   }
 
   function renderList() {
@@ -1452,14 +1593,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       tabs[t].setAttribute('aria-selected', f === filter ? 'true' : 'false');
     }
 
-    var filtered = state.items.filter(function (it) {
+    var base = state.items.filter(function (it) {
       if (!matchesQuery(it, q)) return false;
-      var n = daysUntil(it.expiry);
-      if (filter === 'avail') return !it.used && (n === null || n >= 0);
-      if (filter === 'soon') return !it.used && n !== null && n >= 0 && n <= SOON_DAYS;
-      if (filter === 'used') return !!it.used;
-      return true;
+      return statusMatch(it, filter);
     });
+    var selCat = state.settings.category || '';
+    if (selCat && !CAT_BY_KEY[selCat]) { selCat = ''; state.settings.category = ''; }
+    var shown = selCat ? base.filter(function (it) { return catOf(it) === selCat; }) : base;
+
+    renderCatBar(base);
 
     while (list.firstChild) list.removeChild(list.firstChild);
 
@@ -1468,30 +1610,51 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       summary.textContent = '사용가능 ' + counts.avail + ' · 임박 ' + counts.soon + ' · 사용완료 ' + counts.used;
     }
 
-    if (!filtered.length) {
-      var isEmpty = state.items.length === 0;
+    if (!state.items.length) {
       var box = el('div', 'empty');
-      box.appendChild(el('div', 'emoji', isEmpty ? '🎟️' : '🔍'));
-      box.appendChild(el('h3', '', isEmpty ? '아직 등록된 기프티콘이 없어요' : '조건에 맞는 기프티콘이 없어요'));
-      box.appendChild(el('p', '', isEmpty
-        ? '사진을 올리면 바코드 번호와 유효기간을 기기 안에서 읽어 바로 등록해요. 사진 없이 직접 입력할 수도 있어요.'
-        : '검색어나 필터를 바꿔 보세요.'));
-      if (isEmpty) {
-        var b = el('button', 'btn btn-primary', '＋ 첫 기프티콘 등록');
-        b.type = 'button';
-        b.addEventListener('click', function () { openForm(null); });
-        box.appendChild(b);
-      }
+      box.appendChild(el('div', 'emoji', '🎟️'));
+      box.appendChild(el('h3', '', '아직 등록된 기프티콘이 없어요'));
+      box.appendChild(el('p', '사진을 올리면 바코드 번호와 유효기간을 기기 안에서 읽어 바로 등록해요. 사진 없이 직접 입력할 수도 있어요.'));
+      var addBtn = el('button', 'btn btn-primary', '＋ 첫 기프티콘 등록');
+      addBtn.type = 'button';
+      addBtn.addEventListener('click', function () { openForm(null); });
+      box.appendChild(addBtn);
       list.appendChild(box);
       return;
     }
 
-    var b = sortBuckets(filtered);
-
-    if (b.live.length) {
-      list.appendChild(sectionHead(filter === 'all' ? '사용 가능' : '기프티콘', b.live.length));
-      b.live.forEach(function (it) { list.appendChild(buildCard(it)); });
+    if (!shown.length) {
+      var none = el('div', 'empty');
+      none.appendChild(el('div', 'emoji', '🔍'));
+      none.appendChild(el('h3', '', selCat ? catLabel(selCat) + '에 담긴 기프티콘이 없어요' : '조건에 맞는 기프티콘이 없어요'));
+      none.appendChild(el('p', null, selCat ? '다른 분류를 보거나 ‘전체’를 눌러 주세요.' : '검색어나 필터를 바꿔 보세요.'));
+      if (selCat) {
+        var allBtn = el('button', 'btn btn-soft', '전체 보기');
+        allBtn.type = 'button';
+        allBtn.setAttribute('data-cat', '');
+        none.appendChild(allBtn);
+      }
+      list.appendChild(none);
+      return;
     }
+
+    var b = sortBuckets(shown);
+
+    // 사용 가능한 기프티콘은 분류별로 묶어서, 만료·사용완료는 뒤에 따로 모읍니다.
+    var groups = [], byKey = {};
+    for (var i2 = 0; i2 < b.live.length; i2++) {
+      var k2 = catOf(b.live[i2]);
+      if (!byKey[k2]) {
+        byKey[k2] = { cat: CAT_BY_KEY[k2] || CAT_BY_KEY.etc, items: [] };
+        groups.push(byKey[k2]);
+      }
+      byKey[k2].items.push(b.live[i2]);
+    }
+    groups.sort(function (a, c) { return catIndex(a.cat.key) - catIndex(c.cat.key); });
+    groups.forEach(function (g) {
+      list.appendChild(catHead(g.cat, g.items.length));
+      g.items.forEach(function (it) { list.appendChild(buildCard(it)); });
+    });
     if (b.expired.length) {
       list.appendChild(sectionHead('기간 만료', b.expired.length));
       b.expired.forEach(function (it) { list.appendChild(buildCard(it)); });
@@ -1530,6 +1693,34 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   }
 
   /* ---------- 등록/수정 폼 ---------- */
+  function renderCategoryOptions() {
+    var sel = $('fCategory');
+    if (!sel || sel.getAttribute('data-cat-built') === '1') return;
+    sel.setAttribute('data-cat-built', '1');
+    var auto = document.createElement('option');
+    auto.value = '';
+    auto.textContent = '자동 분류 (브랜드·상품명으로) ';
+    sel.appendChild(auto);
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      var o = document.createElement('option');
+      o.value = CATEGORIES[i].key;
+      o.textContent = CATEGORIES[i].icon + ' ' + CATEGORIES[i].label;
+      sel.appendChild(o);
+    }
+  }
+
+  function updateCatHint() {
+    var hint = $('catHint'), sel = $('fCategory');
+    if (!hint || !sel) return;
+    var pick = sel.value;
+    if (pick && CAT_BY_KEY[pick]) {
+      hint.textContent = '이 기프티콘은 ‘' + catLabel(pick) + '’로 저장돼요.';
+      return;
+    }
+    var guess = detectCategory({ title: $('fTitle').value, brand: $('fBrand').value });
+    hint.textContent = '자동 분류: ' + catLabel(guess) + ' — 직접 바꿀 수도 있어요.';
+  }
+
   function setPhoto(dataUrl) {
     ui.formPhoto = dataUrl || null;
     var img = $('photoPreview'), empty = $('photoEmpty');
@@ -1550,11 +1741,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     $('formTitle').textContent = item ? '기프티콘 수정' : '기프티콘 등록';
     $('fTitle').value = item ? item.title : '';
     $('fBrand').value = item ? item.brand : '';
+    renderCategoryOptions();
+    $('fCategory').value = (item && item.category) ? item.category : '';
     $('fCode').value = item && item.code ? groupCode(item.code) : '';
     $('fExpiry').value = item ? item.expiry : '';
     $('fAmount').value = (item && item.amountTotal != null) ? String(item.amountTotal) : '';
     $('fMemo').value = item ? item.memo : '';
     setScan('');
+    updateCatHint();
     openModal('modalForm');
   }
 
@@ -1565,6 +1759,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     var expiry = $('fExpiry').value;
     var amountRaw = digitsOnly($('fAmount').value);
     var memo = $('fMemo').value.trim();
+    var catRaw = $('fCategory') ? $('fCategory').value : '';
+    var category = (catRaw && CAT_BY_KEY[catRaw]) ? catRaw : '';
 
     if (!title) {
       toast('상품명을 입력해 주세요');
@@ -1587,6 +1783,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     if (item) {
       item.title = title;
       item.brand = brand;
+      item.category = category;
       item.code = code;
       item.expiry = expiry;
       item.memo = memo;
@@ -1606,6 +1803,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         id: uid(),
         title: title,
         brand: brand,
+        category: category,
         code: code,
         expiry: expiry,
         amountTotal: amountTotal,
@@ -1669,6 +1867,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       info.appendChild(r);
     }
     row('유효기간', fmtDate(item.expiry));
+    row('분류', catLabel(catOf(item)) + (item.category ? '' : ' (자동)'));
     if (item.amountTotal != null) row('금액', num(item.amountTotal) + '원');
     if (item.memo) row('메모', item.memo);
     row('상태', item.used ? '사용 완료' : (ddayOf(item).kind === 'expired' ? '기간 만료' : '사용 가능'));
@@ -2113,6 +2312,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       renderList();
     });
 
+    // 분류 칩 (목록 머리의 빠른 필터)
+    document.addEventListener('click', function (e) {
+      var c = e.target && e.target.closest ? e.target.closest('[data-cat]') : null;
+      if (!c) return;
+      state.settings.category = c.getAttribute('data-cat') || '';
+      renderList();
+    });
+
     $('list').addEventListener('click', function (e) {
       var actBtn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
       var card = e.target && e.target.closest ? e.target.closest('.card') : null;
@@ -2170,6 +2377,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       setScan('');
     });
     $('btnSaveItem').addEventListener('click', saveForm);
+
+    // 분류 선택 도우미
+    if ($('fTitle')) $('fTitle').addEventListener('input', updateCatHint);
+    if ($('fBrand')) $('fBrand').addEventListener('input', updateCatHint);
+    if ($('fCategory')) $('fCategory').addEventListener('change', updateCatHint);
 
     // 잔액
     $('balanceBody').addEventListener('click', function (e) {
@@ -2287,6 +2499,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     groupCode: groupCode,
     daysUntil: daysUntil,
     ddayOf: ddayOf,
+    detectCategory: detectCategory,
+    catOf: catOf,
+    CATEGORIES: CATEGORIES,
     buildICS: buildICS,
     sortBuckets: sortBuckets,
     normalizeItem: normalizeItem,
