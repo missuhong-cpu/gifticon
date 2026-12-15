@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기프티콘 지갑</title>
+<meta name="description" content="기프티콘 유효기간과 잔액을 기기 안에서만 관리하는 앱">
+<meta name="theme-color" content="#2b5ce6">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="기프티콘">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98%20%EC%A7%80%EA%B0%91%22%2C%22short_name%22%3A%22%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f2f3f6%22%2C%22theme_color%22%3A%22%232b5ce6%22%2C%22lang%22%3A%22ko%22%2C%22description%22%3A%22%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98%20%EC%9C%A0%ED%9A%A8%EA%B8%B0%EA%B0%84%EA%B3%BC%20%EC%9E%94%EC%95%A1%EC%9D%84%20%EA%B8%B0%EA%B8%B0%20%EC%95%88%EC%97%90%EC%84%9C%EB%A7%8C%20%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94%20%EC%95%B1%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQxUlEQVR42u2de5Ac1XXGv9uPec%2FO7GpXCD2QFUtKQJZlREAEggoHsIqHDX8ANqBUESMSxUmJuGQcu2KnFOIywiExBbYTUyHYCbFNYXARYhMJY%2BTIsZDEGxSEsINk0IN9zs7OzvbMdN%2BbP%2B707Mxq37ua6R19P2pL7PZjerrvd%2B65554%2BV6zaeEyBkNMUg7eAUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEAiCEAiCEAiCEAiCEAiCEAiCEAiCkmbGCeFFC8ME0I0pRAGM3egCGof%2BnVArmzSIzw7YAYQBSBuf5BkIAhgF4HjAwqOB5CgvmmbBMAVUWBpnjlr%2F8HLsyHgolhVhYIBIS8CQFAMsEckMK8YiBDReEccX5Eaz%2FSBjRMJt%2Bs7k%2FLx8q4Zn9Q%2FjlGwX83zEXqbgBqRrbG4hVG4817ONNA%2Bjul1i7MoSvb2nF8sUWW8ppwKCjcP9jA3jghwNoTRowjMaJoGECsEygf1Dh01fHseWGJFJxA5437BKR5kMq7Q%2BZpv59x14HX%2Fx2BoWiapgIGmJybRM40SdxyxUxfPnWlL45cvjGkObEFMPukKeADesiiEXSuGlbD9qSBhphietuaw0B5ByFc1eE8JcbW%2BBJwJO0%2BqcC%2F94GLaImBGAZQMkFLlkTwR03JJHNK5jGaSAA39p%2F5Y9T6Eibuktk4z9lYyzTCO68imVqt%2BjOm1uw%2BoM28o6quyGs68cZBjBUUFh5lo0PLbMhaflnP9pS%2FtcpKux%2Fs4hfvl7A0S6v4noErSfw5wSuOD%2BCoaKqu1iNen9hp6Rw6blh2LaAUpz1nXUBlBv58R4PN2%2FrxlWf68IPd%2BUrLlHQEEL%2FXHZeBMmoASmbWABKAbYp8NG1ET3BxcZ%2FSsdaiZhAMi4QsoN7o33395xlNn5rkQWnoGCIJhUAqf9YS8q5kVbSKIlSAE2KgA4rWybqalHnXE%2FJW9CceBLo7ZfoykjkC8wsHIs5lXugqvNGRK1l8wdP%2FqDqpP0x%2FvbqaFT1QGyi84117LjHVV27AqDkGOcqz5yO%2FK4TDSoBoKPVxP2fbUOhqLB6eajG3yZzVADVjWq8RjiZ%2FcfbPlZodqLzTec6BHSK8FgD2ak6x%2F7uiajAJ34%2FOqo4yBwTgCe19Xpydx7feyaPSEhgYbuJuzenAQAnej186cEM%2BgcVNm6I49ryg39ydx6P7MwjndCp1QM5hS03JHHxh8MAgIf%2BM4enn3ewcJ6J7Z9JIxYWyBcU7vxmBkOOxKCjsOX62v137nOQjAsoqVO44zEDf%2Fdnw8d%2B4VsZHOvxcOWFEdx2TQIA8D%2BvFXD%2FYwNIJQ0M5BXOXWHj87e0AAAOHnFx18P9iEZ073H35jQWtOmckL96MIO3jrhYtyqMO29OTilsrBRQdBWUAixTwGKaydwVgO8%2BvHPcxc59DuJRAyuqMkfzBYVdLxXQmZGVxurvv2OvgzNadZ5JT0bixsvile0HD5ewY6%2BD5YstlFwFhAVKrsLuVwvIDkpkcxI3%2FsHw%2Fm8eLmHnPgfzUgY8Cbgu0Npi1B77WgG%2Fes%2FFsgXDLe5Er8TOfQ7mt5noydaGZfpyEj99wUEyJuB6qPHX9x4o4vkDRYRConIfxBRcobBNk99ULlDYFkglBOIRgURM1LgKLXGBoitqHnrYFkgnBFriugdwXQG76htHw3p7MiYqDUsI6N%2FL%2F43cP1U%2BnywLYLRj0wlR8z6DbQGphI7Ju56%2B%2FsoDMIBUXH8fz6v19RPlc1XvPxljIQSQyUl8%2F5lB5AsK69dEcP7ZIc68z%2FUokFLDCV4jZwxHS%2Fyq3n%2B07VKNfi45wf7VP2MdK0e5jlG3ofZ8E51rwnvk9yxZie3%2FlsWXHuzH7tcKw4NqMnd7ADJ5TANoTxuAAGJ8u645egAytZ7A9fQPLT8FQEhwXCCphv1bfxDLGPWpGTMpBQS1A5BKTwI28tk3RACxsIBhACGjdhDLmcpZ6NLLjWlhu4mnvtYBTwJtLfrGBuWV08rsuwBgnnztTSsApYBwSOAr3%2BlHyBb4naUWLv%2FdCNauDCFk6zox7A1mB9sSWLqg9vEG4bZ63rAQD59wsfuVAp572QGUfofBtkRds1frLgDLAF58qwipgP9%2BxcF3nx7Ekg4Tm69L4sbLYpX9KIKZD4Krq2wEISPUKxc%2B%2BPVRF9se6servyqib0BWiqDFItozqKfLZjXiwcQjAhCAEDql4N0uD1%2F4pwwOvedi66eSiIT4tthMEUCg0h98F%2FfHe4bw1e9m8Zv3XaQTBualdHEsgca8sdaYl%2BL9QXA5RBcN61nS%2Bx8bwGfu7Q384C3oA18AeL%2FXw6btPbjhy9148hdDlUbYMLfHAB59No9N23vRO%2BBhXsqohGqlbNy1BWLY6YthcYeBnfsdPPyTnO4KJRv0dHpYYDg%2FasdeB%2B8cd2vEMV1hTeb4kYZLlgthvf1eCfc8kkVrwkDI0nlPgQgaBOnhFV1gXsrAXQ9nsedAURfNpQimHQ1qietcopkmxXlyOKV7rOehlG7sQnu3w%2B9FACiUFO64L4NMTsK2gvVMAxd4FAJQUHhi16C2OPSDTrnVngjT0AWMhwq6eNXIc%2FrjNUMAmQEJpfTAu%2BTqv79wsIj%2FPVxCS1wEzqAFLhdISiAeNvD8gSIGHYlEtJxuzBISU278QwWFfEGh5E7PlfIN0N%2F%2FIIvHd%2BVhmQK3XhXHpo8nKo3e%2F7c742Hbv2Sx540C5reZ2PrJJC4%2FPwIF4Jn9DqRSUAF8hkYQH5xtA%2B92utjzerHiR5KpEbIFVp5l45wP2GhPGRV3ZCrPwRDAXz%2BUwdf%2BPYuBvEJP1sMXv92Pbz4xoN2hsh%2BfG5K47e5ePL4rj0JJ4e13S7j9nl7seaMAKOC5lxxEQ%2FWv%2BTMnewDfDXJd3e2Sqfv%2BgJ4J%2Fo97OmpdmUmGRWW58R884uLRn%2BaxsN3Ug1khMD8t8M9PDeL6S2OY32pCCOCpXwxh38EiFrYbKJT0OxGZnMI3nsjhIytCGCoEtzKFEeQHyWrRjRkD%2BMf05SRKHiqly6XUcwtDjnat%2FHmazj4PpjHcU3seELKAvqwHt3xMUE1ZYAXgx4jJzHrS6Uwm%2BgPdtSttrFpmo6dfImQBIRvo7JO4aHUIS%2BabFRfo6ouiSEQN5B0F29Kzub1ZiWsviSEWFiiWVGAbWiCjQK4LtLWYOO%2B37crfyBSDCQoYyEtkByWKJTUtAxS2Be67I40Vi210ZiQ6%2ByR%2B70Nh3P2naVimbuhSAssX2%2Fj6ljRCtkBXxkPfgMIfXZXAp6%2BJwxDAuStt5BtQ%2BHZOjgGE0JWNL%2F5wCGedYen3WKmAKTV8QwBHO13ctK0HPVmJrTe1YNM1cbje5NMjjHKEZ8ViGz%2B%2BtwM79joI28DH1kUr2%2FweRingygujWLM8hN2vFvCBMy2sOydUmT%2FYsC6KHfscGEJAUgAT3HhDRxU%2BdkGkUj6bTB1P6Zh8b1bCKappGyOpgEhI4NpLojVjhGqb5O%2B3sN3EJ0dJaFy%2FJoJ03EShVE58C9CAIFAukGXqpVKvvDCK6y%2BNaWvGgfD0Gi8Ay9IVKWYSgfGtveeViwSM4ZL6%2B%2Fm5Pf7EmFTA%2FFYDn78liUIxeO98GIFq%2FHmFlpiBe%2F88jUi5Fg6dn5n1puYspEKLckTONMZ%2FHkKUi%2FEatcLwPGDjhjiuWx%2FFsW4JywzOuK6hLpBvJSCA7KDC4g4T%2F7ClFe0pkzVsZjoWkDoS090vMdTg4rh%2BTtddm9IYKij8114HsbCuueRnBp92AhACKJYUnKKClMAVF0TwwGfbEI%2BISi4JmZ7rA%2BhEuD%2FcEMfAkMKa5Y2NpgmhV4hMRAX%2B8XNt%2BM5Pcvjqv%2BrZZdsSDV0UvWECKLkKizpMXLQ6jMvOi%2BCjayMVy8XGP7PGBgDzUib%2B9vZ0zbZG%2B9%2F%2BxNytVyVw8eoInn3RwXMvOXjjnRLQoBeg6ioAwwAGhxTu%2B4tWnLPUxvxWE8mqEoe0%2FLPb2EqugoIujhuEwacfNpUKWLHEwoolCWy%2BLoEjJ3S23u339OLwcReRkKhb%2FpfViAezuMPCBxfpj%2FbTY4O8nOdc7QmCujaYHx1S5d7ef3k%2FZNc%2FRNoQF6hYUpXBD8t2z7KBKY8DnKLC678uoeQqLF1gYVGHGaj3rKtLovjWvhHzAw3pGP3oDy3%2BqelhgbmzTKovhkZli7I4bpPiL5PqlIK9TGrD7xNvQfMyl5ZJpQDI7LqZ4DKpFMBpDJdJbcIxgP%2Bi9mhvOo1WTEuN%2BPuYx0zj7zM9dibXMVGAAeAyqZO%2BX6s2HqubeTAMIJdX%2BMFd7bjg7NCkK0L7ob1MTqIvKyEMwDYFFnXoOFrJVTjW7VUqIacT%2BqSZnE4H9j9DSt0wElHdSnr6JfoHJWxLn8uPTx%2Ft9CCVOmn%2F7n6JgUFZmaxT0O%2FJLppfdWyXh5KrkIrrsn%2BAfre5q8%2BDaWrLHAsLnFFeCdIpKhzv8Wre5bUt%2Fcuxbg9OUSEeGd6%2Fmbn6zi4c%2Bk0J0XATT4RN158FgHRiuHFXM1ol5PH295mXGm6k1dGTJWeM3tjaU0alwsJYkZcl808%2BNhEVSERHv9WRkMCyM0fftrB9%2Bo2ey6Q2owtU5eII1M4j%2BBaj%2Bu%2Bj1Rf1K5eN3G6Mcq7x9h%2FZ8Me9jhHu11jXPvJc%2FueN3H%2ByrhCXSW0yAVQ3xvEa4WT2H2%2F7WFGTic435nVM0IBn8nmjGQkukxrwKBDj0qc2UADMvWVSZ6uMY%2BB7AAFwZrIOzLVlUv23yeotAqPeX9KVCgePFGvNFTklPcFcWCbVb%2FCdfRLv90rYdn1FYNT7yxpC4OnnHXhSMRmOVFI1fv6Kg6Pdrk6JRhMLIB4ReOVQCd0ZWSmsRE6tXx30jlYI4NkXnMpaYU07BlDl1UL6cxLf%2BlEOf3NbipGJ2bZoc2CZVB9%2Fxci9Bwr4%2BcsFJKMC0mtiAQB6JjSdFHjwyRzOXmrhU5fHUXJ1%2FRoyewR1mVQfv2hud7%2BHzff2acsv6j8ubIjt9a3S9kcGsO%2FNYmXZHM9jiHRW%2FevyskVBuad%2BhWnX08vlDjoKWx%2FIIDsoEbYbc511zQUa2VUXPZ1v8yefSGDrTS0nDYxIc1Htgu1%2Fs4it3%2BjD0S4P8aho2FiwYY6HVEDIFPAE8MDjAzh4xMV166O4aHUYrUkOCpqRQknhpbeK%2BNmLDh79WR55RyERE5Uy6w0ZgDeqB6iOAAihyyJ6UuHMNl0rKBbhYtnNgiovhP3y20UcetdFoaRLYJpm46OADRdAxSUq150sukDekVwXrAmJhgQiIQFhANILRng2MLEX3xJYpk5jZlXcJuwJZHlWOkAr%2FwQu%2BKiUrm1PSF08D94CQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQQgEQCoAQCoAQCoAQCoAQCoAQCoAQCoCQZub%2FAeak9VU6JLO9AAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAI%2BklEQVR42u3d23miUBSA0ZDPJlIDlgTV2ZI1QBnkKS9%2BipHLue21Hmcm44SBff4cFbt%2BmJYvACCUb4cAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAIAAcAgAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAADgOBeHoBz324%2BDADTvOs4OQgG6fpgWh8GiDyAGBAAWfQAxIACw8AMIgdZ4EaDFH8C8FAA4mQHMzQg8BeAEBiiapwTsAFj8AcxTBICTFcBcRQA4SQHMVwQAACAA1CmAOYsAcFICmLcCACcjgLkrAAAAAYAKBTB%2FBQAAIAAAgAr5LIAdbD9BfdbuK%2B%2Babu%2F%2FFDsAAIAAAAABwAa2CgHMYwEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAAvXBwCIBL3jQc7AAAgAAAAAQAACAAAoCVeBNiY6zi%2F%2FTPvXgS19nfs%2BdpS%2Fz1nfE%2BlHevcx8kL78AOAAAgAAAAAQAACAAAQAAAAAfxLgAgFO9WADsAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAA2MbHAQOh%2BMhfsAMAAAIAAIjDUwAbXcf56a%2FbXgRIP3sRAEWdnGIAwKIvAMSAAwJg0RcAUU9mIQBg4S%2BBFwE6uQHMRwGAkxzAXIzAUwCZT3ZPCQBmIXYAnPwA5h92ACJdBHYCIP%2Bi4zq0%2BNsBwMUAYN4JAABAAKCKAcw5AYCLA8B8EwC4SADMNQEAAAgA1DJgniEAAAABAAAk4U6ABXOHQODdjHh0xszY8zi2%2FwUAACcuyI%2B%2Fd0QIpHoc8vAUAEAji%2F%2BRP3mnehwEAC4u4OB5sHV%2BHPU45pcAACDTDwOlRgP5eQ0AEIrnrMEOAEDTP%2F1%2F%2BvWpHgcBAAAIAABAAAAAAgAAEAAAYex958J%2Fvz7V4yAAAAABAMDRP11%2F%2BnWpHgcBgIsKqHwxf%2FXnzS8BAEDiCKjldQPk41bAQChrd6urZTH7%2B3c%2B%2B16O%2FB5SPQ4CABcYUOCM2PM499uPWwQXylMAACAAAAABQDa2%2FwHzDAEAAAgAtQxgriEAXCQA5hsCwMUBYM4hAAAAAaCKAcw7BICLAcDcEwC4CADMvxh8FoATHyD7LPR5AXYALP4A5iJ2AJzkgGsw0v%2BNnQABYOgABJ6VQkAAWPQBgs9PMSAALPoAYsABEQAWegCzVxhs5V0AACAAAAABAAAIAABAAAAAAgAAqIW3AQKhrL1dzNt7sQMAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAAXvNxwEAoPvIX7AAAQFhdP0yLw%2BCnCICaXcfZQbADAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAKBabgUMhLJ2wxg3%2BMIOAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAqNfae4kBMI8FAAAgAAAAAVA1204A5rAAAAAEAAAgAJpl%2BwnA%2FK2RjwMGQvGRv2AHQIUCmLsCACcjgHkrAHBSApizAgAAEACoUwDzVQDgJAUwVwUATlYA87RwXT9Mi8NwLu87BrDw2wFwEgNgbgoAJzMA5mV6ngLIwFMCABZ%2BASAGHATAoo8AEAMAFn0EAABwAi8CBAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAAHCeX0PIeqiUagXxAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAI%2BklEQVR42u3d23miUBSA0ZDPJlIDlgTV2ZI1QBnkKS9%2BipHLue21Hmcm44SBff4cFbt%2BmJYvACCUb4cAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAIAAcAgAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAADgOBeHoBz324%2BDADTvOs4OQgG6fpgWh8GiDyAGBAAWfQAxIACw8AMIgdZ4EaDFH8C8FAA4mQHMzQg8BeAEBiiapwTsAFj8AcxTBICTFcBcRQA4SQHMVwQAACAA1CmAOYsAcFICmLcCACcjgLkrAAAAAYAKBTB%2FBQAAIAAAgAr5LIAdbD9BfdbuK%2B%2Babu%2F%2FFDsAAIAAAAABwAa2CgHMYwEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAAvXBwCIBL3jQc7AAAgAAAAAQAACAAAoCVeBNiY6zi%2F%2FTPvXgS19nfs%2BdpS%2Fz1nfE%2BlHevcx8kL78AOAAAgAAAAAQAACAAAQAAAAAfxLgAgFO9WADsAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAA2MbHAQOh%2BMhfsAMAAAIAAIjDUwAbXcf56a%2FbXgRIP3sRAEWdnGIAwKIvAMSAAwJg0RcAUU9mIQBg4S%2BBFwE6uQHMRwGAkxzAXIzAUwCZT3ZPCQBmIXYAnPwA5h92ACJdBHYCIP%2Bi4zq0%2BNsBwMUAYN4JAABAAKCKAcw5AYCLA8B8EwC4SADMNQEAAAgA1DJgniEAAAABAAAk4U6ABXOHQODdjHh0xszY8zi2%2FwUAACcuyI%2B%2Fd0QIpHoc8vAUAEAji%2F%2BRP3mnehwEAC4u4OB5sHV%2BHPU45pcAACDTDwOlRgP5eQ0AEIrnrMEOAEDTP%2F1%2F%2BvWpHgcBAAAIAABAAAAAAgAAEAAAYex958J%2Fvz7V4yAAAAABAMDRP11%2F%2BnWpHgcBgIsKqHwxf%2FXnzS8BAEDiCKjldQPk41bAQChrd6urZTH7%2B3c%2B%2B16O%2FB5SPQ4CABcYUOCM2PM499uPWwQXylMAACAAAAABQDa2%2FwHzDAEAAAgAtQxgriEAXCQA5hsCwMUBYM4hAAAAAaCKAcw7BICLAcDcEwC4CADMvxh8FoATHyD7LPR5AXYALP4A5iJ2AJzkgGsw0v%2BNnQABYOgABJ6VQkAAWPQBgs9PMSAALPoAYsABEQAWegCzVxhs5V0AACAAAAABAAAIAABAAAAAAgAAqIW3AQKhrL1dzNt7sQMAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAAXvNxwEAoPvIX7AAAQFhdP0yLw%2BCnCICaXcfZQbADAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAKBabgUMhLJ2wxg3%2BMIOAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAqNfae4kBMI8FAAAgAAAAAVA1204A5rAAAAAEAAAgAJpl%2BwnA%2FK2RjwMGQvGRv2AHQIUCmLsCACcjgHkrAHBSApizAgAAEACoUwDzVQDgJAUwVwUATlYA87RwXT9Mi8NwLu87BrDw2wFwEgNgbgoAJzMA5mV6ngLIwFMCABZ%2BASAGHATAoo8AEAMAFn0EAABwAi8CBAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAAHCeX0PIeqiUagXxAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22maskable%22%7D%5D%7D">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC0UlEQVR42u2Wv2sUQRzFP9+Z3b29O72giRqIiKIiaqGFgo2VImhtISha2dpolb/AwtZCG0FrCwXFxsLCTkkhgiCooJ4SjRFMuNsfs1+L2XPviIkXFNPcwMDssvO+b957fGdl/7m2sobDsMZjRGBEYEQg+C0rASmpyV8W6DUZLaDQIQiIQCdVuokOAKyqWh/r3rIWCfWaoLoCASPQSZS920OOH469EkNKICIE1hfMXEVIAVXlyUzCzOuURk0GlJBeKxaB3EGrITy4tpmJsdXHo5squYN19aWsFzrKqSuzzM47wqBSIuiXKsuVyfGAjWOG3MH8D4c1QjdVaqEHzXK/MwqFLFeMEayBVtPQ/urIcmXnVIiqP5TgvW/GwtQmy4cvjihkKYF+Hw1gLNx+tMiWDZZnr1L27fCg7z7liMCebSFv2jkb1hsmxy1njjUGrHBF5X9glrfyl86q/lQfvzpu3l8gyxWRIUNYfhSHPmgA1oAppwjcerjI23ZOHA4GMejHsAJJpkzf+E5godUwODd8BjqplhZZXr7JaM854kh4+iLh+t0ftJoGa/g9gR4JEf9BmkEYDFm5lDcMKp0zp3RTr2In0Qp7uT7QC0tkhenzLS6cbHLj3gLjYzLQjGSF5iQC1vr1wd0RB3f79fFDMeNjhjuPFlns6oAKpn9zkilbN1kun2lRrwlprqhCXkBRzryonl05i8JjpJk/NVTvi8IXu3R6PbumApJSlRUtKNRvPHuiSWjh6IEa9cjvSjJfII6EJIPAQmAF53yIrQHnyhOWcjnnQ8lKFihe/tn5goVOQathmJqwq2pEcSRkeWVDb1jj1fk8VxDaZUKo6kP35bvj4tVvnDxS941Ehsyg+EKCt6gfVxUeP+/yfjZfvhUPXEaJkqTq0fSv7qJfGFEoNOI/XEY9xo2a0KzLP733Vauw/vF/oFDA8V/G6JdsRGBEYM0J/AQmjDMoBwRimwAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQxUlEQVR42u2de5Ac1XXGv9uPec/O7GpXCD2QFUtKQJZlREAEggoHsIqHDX8ANqBUESMSxUmJuGQcu2KnFOIywiExBbYTUyHYCbFNYXARYhMJY+TIsZDEGxSEsINk0IN9zs7OzvbMdN+bP+707Mxq37ua6R19P2pL7PZjerrvd+65554+V6zaeEyBkNMUg7eAUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEUACEAiCEAiCEAiCEAiCEAiCEAiCEAiCkmbGCeFFC8ME0I0pRAGM3egCGof+nVArmzSIzw7YAYQBSBuf5BkIAhgF4HjAwqOB5CgvmmbBMAVUWBpnjlr/8HLsyHgolhVhYIBIS8CQFAMsEckMK8YiBDReEccX5Eaz/SBjRMJt+s7k/Lx8q4Zn9Q/jlGwX83zEXqbgBqRrbG4hVG4817ONNA+jul1i7MoSvb2nF8sUWW8ppwKCjcP9jA3jghwNoTRowjMaJoGECsEygf1Dh01fHseWGJFJxA5437BKR5kMq7Q+Zpv59x14HX/x2BoWiapgIGmJybRM40SdxyxUxfPnWlL45cvjGkObEFMPukKeADesiiEXSuGlbD9qSBhphietuaw0B5ByFc1eE8JcbW+BJwJO0+qcC/94GLaImBGAZQMkFLlkTwR03JJHNK5jGaSAA39p/5Y9T6Eibuktk4z9lYyzTCO68imVqt+jOm1uw+oM28o6quyGs68cZBjBUUFh5lo0PLbMhaflnP9pS/tcpKux/s4hfvl7A0S6v4noErSfw5wSuOD+CoaKqu1iNen9hp6Rw6blh2LaAUpz1nXUBlBv58R4PN2/rxlWf68IPd+UrLlHQEEL/XHZeBMmoASmbWABKAbYp8NG1ET3BxcZ/SsdaiZhAMi4QsoN7o33395xlNn5rkQWnoGCIJhUAqf9YS8q5kVbSKIlSAE2KgA4rWybqalHnXE/JW9CceBLo7ZfoykjkC8wsHIs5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">
+<style>
+:root{
+  --bg:#f2f3f6;
+  --card:#ffffff;
+  --ink:#16181d;
+  --ink-2:#3d434f;
+  --muted:#6a7180;
+  --line:#e3e6ed;
+  --accent:#2b5ce6;
+  --accent-soft:#e8eefe;
+  --ok:#1b7a44;
+  --ok-soft:#e4f5ea;
+  --warn:#b5390b;
+  --warn-soft:#fdece2;
+  --danger:#b42318;
+  --danger-soft:#fde8e6;
+  --radius:16px;
+  --shadow:0 2px 10px rgba(20,24,35,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",system-ui,sans-serif;
+  font-size:15px;line-height:1.45;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body.no-scroll{overflow:hidden;}
+h1,h2,h3,p{margin:0;}
+img{display:block;max-width:100%;}
+[hidden]{display:none !important;}
+
+/* ---------- shell ---------- */
+.app{
+  max-width:480px;margin:0 auto;
+  padding:0 16px 104px;
+  padding:0 16px calc(104px + env(safe-area-inset-bottom,0px));
+}
+.topbar{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 0 10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.brand-mark svg{width:24px;height:24px;display:block;}
+.title-wrap{min-width:0;}
+h1{font-size:19px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.summary{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ---------- touch targets ---------- */
+button,.btn,.tab,.chip,.mini,.icon-btn,input,select,textarea{
+  min-height:44px;
+  font-family:inherit;
+  font-size:15px;
+  color:inherit;
+}
+button{cursor:pointer;}
+button:disabled,.btn:disabled,.mini:disabled{opacity:.45;cursor:default;}
+button:focus-visible,.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.icon-btn{
+  width:44px;min-width:44px;height:44px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  font-size:17px;line-height:1;
+}
+.icon-btn:active{background:#f4f5f9;}
+
+/* ---------- search + tabs ---------- */
+.search-row{display:flex;gap:8px;margin-bottom:10px;}
+.search-wrap{position:relative;flex:1 1 auto;min-width:0;}
+.search-wrap input{
+  width:100%;padding:0 12px 0 38px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);
+}
+.search-wrap input::placeholder{color:#9aa1ae;}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:#9aa1ae;pointer-events:none;}
+
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex:0 0 auto;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.tab .cnt{font-size:12px;color:var(--muted);font-weight:700;}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+.tab[aria-selected="true"] .cnt{color:#dbe5ff;}
+
+/* ---------- list ---------- */
+.section-title{
+  font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.2px;
+  margin:16px 4px 8px;display:flex;align-items:center;gap:6px;
+}
+.card{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.card:active{background:#fcfcfe;}
+.card.is-used{background:#fafbfd;}
+.card.is-used .card-title{color:var(--muted);}
+.thumb{
+  width:64px;height:64px;border-radius:12px;flex:0 0 auto;overflow:hidden;
+  background:#f1f3f8;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:24px;color:#a8b0c0;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.card.is-used .thumb img{opacity:.55;}
+.card-main{flex:1 1 auto;min-width:0;}
+.card-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;}
+.card-title{
+  font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.2px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  word-break:keep-all;
+}
+.card-sub{font-size:12.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-meta{font-size:12.5px;color:var(--ink-2);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.card-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.mini{
+  padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.mini:active{background:#f3f5f9;}
+.mini.primary{background:var(--accent-soft);border-color:#d7e2ff;color:var(--accent);}
+
+/* ---------- badges ---------- */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:26px;padding:0 10px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:.2px;white-space:nowrap;flex:0 0 auto;
+}
+.badge-ok{background:var(--accent-soft);color:var(--accent);}
+.badge-soon{background:var(--warn-soft);color:var(--warn);}
+.badge-today{background:#fbdfdc;color:var(--danger);}
+.badge-expired{background:#eceef3;color:#5b6270;}
+.badge-used{background:var(--ok-soft);color:var(--ok);}
+.badge-none{background:#eceef3;color:#5b6270;}
+.badge-soft{background:#f1f3f8;color:var(--ink-2);font-weight:700;}
+
+/* ---------- empty ---------- */
+.empty{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 20px;text-align:center;margin-top:8px;
+}
+.empty .emoji{font-size:34px;line-height:1;margin-bottom:10px;}
+.empty h3{font-size:16px;font-weight:800;margin-bottom:6px;}
+.empty p{font-size:13.5px;color:var(--muted);line-height:1.55;}
+.empty .btn{margin-top:16px;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 16px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:15px;
+}
+.btn:active{background:#f3f5f9;}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-primary:active{background:#2450cd;}
+.btn-soft{background:var(--accent-soft);border-color:#d7e2ff;color:var(--accent);}
+.btn-ghost{background:#fff;color:var(--ink-2);}
+.btn-danger{background:#fff;border-color:#f3c9c5;color:var(--danger);}
+.btn-block{width:100%;}
+.btn-row{display:flex;gap:8px;}
+.btn-row .btn{flex:1 1 0;min-width:0;}
+
+/* ---------- fab ---------- */
+.fab{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:14px;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  width:calc(100% - 32px);max-width:448px;min-height:52px;
+  border:0;border-radius:16px;background:var(--accent);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 8px 20px rgba(43,92,230,.28);z-index:30;
+}
+.fab:active{background:#2450cd;}
+
+/* ---------- modals ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(14,17,24,.45);padding:0;
+}
+.modal[hidden]{display:none;}
+.modal-card{
+  background:#fff;width:100%;max-width:480px;max-height:92vh;
+  border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 -4px 24px rgba(14,17,24,.16);
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:#fff;
+}
+.modal-head h2{font-size:17px;font-weight:800;letter-spacing:-.2px;}
+.modal-body{padding:14px 16px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal-foot{
+  display:flex;gap:8px;padding:12px 16px 12px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--line);background:#fff;
+}
+.modal-foot .btn{flex:1 1 0;}
+
+/* ---------- form ---------- */
+.photo-box{
+  border:1px solid var(--line);border-radius:14px;background:#f8f9fc;
+  overflow:hidden;margin-bottom:10px;
+}
+.photo-box img{width:100%;max-height:280px;object-fit:contain;background:#f1f3f8;}
+.photo-empty{padding:18px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5;}
+.scan-status{
+  display:flex;align-items:flex-start;gap:8px;
+  background:#f6f7fb;border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--ink-2);
+  min-height:44px;
+}
+.scan-status[hidden]{display:none;}
+.scan-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px;flex:0 0 auto;animation:pulse 1.1s ease-in-out infinite;}
+.scan-dot.done{animation:none;background:var(--ok);}
+.scan-dot.warn{animation:none;background:var(--warn);}
+@keyframes pulse{0%{opacity:.35}50%{opacity:1}100%{opacity:.35}}
+.field{display:block;margin-bottom:10px;}
+.field > span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:0 12px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);
+}
+.field textarea{padding:10px 12px;min-height:72px;resize:vertical;}
+.field input::placeholder,.field textarea::placeholder{color:#a3aab7;}
+.field small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 6px;}
+.inset-note{
+  background:#f7f8fc;border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.55;
+}
+
+/* ---------- detail ---------- */
+.detail-photo{
+  width:100%;max-height:42vh;object-fit:contain;background:#f1f3f8;
+  border:1px solid var(--line);border-radius:14px;margin-bottom:12px;cursor:zoom-in;
+}
+.detail-photo.zoomed{max-height:78vh;cursor:zoom-out;}
+.detail-title{font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.3;}
+.detail-brand{font-size:13px;color:var(--muted);margin-top:4px;}
+.detail-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.code-box{
+  background:#f7f8fc;border:1px solid var(--line);border-radius:14px;
+  padding:14px;margin:12px 0;text-align:center;
+}
+.code-label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin-bottom:6px;}
+.code-big{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:23px;font-weight:700;letter-spacing:1.2px;line-height:1.3;
+  word-break:break-all;color:var(--ink);
+  -webkit-user-select:all;user-select:all;
+}
+.info-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;}
+.info-row{display:flex;gap:10px;justify-content:space-between;padding:11px 14px;font-size:13.5px;border-bottom:1px solid var(--line);}
+.info-row:last-child{border-bottom:0;}
+.info-row .k{color:var(--muted);flex:0 0 auto;}
+.info-row .v{color:var(--ink);font-weight:600;text-align:right;word-break:break-all;}
+.detail-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;}
+.chip{
+  padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:14px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+.chip:active{background:#f2f4f9;}
+.chip[aria-pressed="true"]:active{background:#2450cd;}
+
+/* ---------- storage rows ---------- */
+.store-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+.store-row:last-child{border-bottom:0;}
+.store-name{font-weight:700;}
+.store-state{font-size:12.5px;color:var(--ok);font-weight:700;}
+.store-state.warn{color:var(--warn);}
+.store-state.fail{color:var(--danger);}
+.pick-row{display:flex;gap:8px;margin-top:8px;}
+.pick-row .btn{flex:1 1 0;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(8px);
+  bottom:84px;
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  width:calc(100% - 32px);max-width:420px;
+  background:#1d2129;color:#fff;border-radius:12px;padding:12px 16px;
+  font-size:13.5px;line-height:1.45;z-index:90;box-shadow:0 8px 24px rgba(14,17,24,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.top{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%) translateY(-8px);}
+.toast.top.show{transform:translateX(-50%) translateY(0);}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+@media (min-width:520px){
+  .modal{align-items:center;}
+  .modal-card{border-radius:20px;max-height:88vh;}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3 8.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.2a2.3 2.3 0 0 0 0 4.6v1.2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.2a2.3 2.3 0 0 0 0-4.6z"/>
+          <path d="M14 6.5v11" stroke-dasharray="1.6 2.2"/>
+        </svg>
+      </div>
+      <div class="title-wrap">
+        <h1>기프티콘 지갑</h1>
+        <p class="summary" id="summary">불러오는 중…</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnData" type="button" aria-label="백업 및 저장소 관리">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3d434f"
+           stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.5v8.5"/>
+        <path d="m8.6 8.8 3.4 3.4 3.4-3.4"/>
+        <path d="M4.6 14.2v4.3A1.5 1.5 0 0 0 6.1 20h11.8a1.5 1.5 0 0 0 1.5-1.5v-4.3"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="search-row">
+    <div class="search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <label class="sr-only" for="search">검색</label>
+      <input id="search" type="search" inputmode="search" autocomplete="off"
+             placeholder="상품명·브랜드·쿠폰번호·메모 검색">
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="상태 필터">
+    <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt" data-cnt="all">0</span></button>
+    <button class="tab" type="button" role="tab" data-filter="avail" aria-selected="false">사용가능 <span class="cnt" data-cnt="avail">0</span></button>
+    <button class="tab" type="button" role="tab" data-filter="soon" aria-selected="false">임박 <span class="cnt" data-cnt="soon">0</span></button>
+    <button class="tab" type="button" role="tab" data-filter="used" aria-selected="false">사용완료 <span class="cnt" data-cnt="used">0</span></button>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <div class="inset-note" style="margin-top:16px">
+    사진과 쿠폰번호는 <strong>이 기기 안에서만</strong> 처리되고 서버로 전송되지 않아요.
+    인터넷이 없어도 등록·조회·알림 파일 만들기가 모두 동작합니다.
+  </div>
+</div>
+
+<button class="fab" id="fab" type="button">＋ 기프티콘 추가</button>
+
+<!-- 등록 / 수정 -->
+<div class="modal" id="modalForm" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="modal-head">
+      <h2 id="formTitle">기프티콘 등록</h2>
+      <button class="icon-btn" type="button" data-close="modalForm" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="photo-box">
+        <img id="photoPreview" alt="기프티콘 사진 미리보기" hidden>
+        <div class="photo-empty" id="photoEmpty">
+          사진을 추가하면 바코드 번호와 유효기간을 자동으로 읽어요.<br>사진 없이 직접 입력해도 됩니다.
+        </div>
+      </div>
+      <div class="scan-status" id="scanStatus" hidden>
+        <span class="scan-dot" id="scanDot"></span>
+        <span id="scanText"></span>
+      </div>
+      <div class="btn-row" style="margin-bottom:12px">
+        <button class="btn btn-soft" id="btnPickPhoto" type="button">📷 사진 선택</button>
+        <button class="btn btn-ghost" id="btnClearPhoto" type="button">사진 지우기</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+
+      <label class="field"><span>상품명 <em style="color:#b42318;font-style:normal">*</em></span>
+        <input id="fTitle" type="text" autocomplete="off" placeholder="예: 스타벅스 아메리카노 Tall">
+      </label>
+      <label class="field"><span>브랜드 / 사용처 (선택)</span>
+        <input id="fBrand" type="text" autocomplete="off" placeholder="예: 스타벅스">
+      </label>
+      <label class="field"><span>쿠폰번호 / 바코드 번호</span>
+        <input id="fCode" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1234 5678 9012 3456">
+      </label>
+      <label class="field"><span>유효기간 <em style="color:#b42318;font-style:normal">*</em></span>
+        <input id="fExpiry" type="date">
+      </label>
+      <label class="field"><span>금액 (선택)</span>
+        <input id="fAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10000">
+        <small>금액을 넣으면 잔액 차감으로 부분 사용을 기록할 수 있어요.</small>
+      </label>
+      <label class="field"><span>메모 (선택)</span>
+        <input id="fMemo" type="text" autocomplete="off" placeholder="예: 생일 선물, 2호점에서 사용">
+      </label>
+      <p class="hint" id="formHint">입력한 내용은 이 기기 안에만 저장됩니다.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close="modalForm">취소</button>
+      <button class="btn btn-primary" id="btnSaveItem" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 상세 -->
+<div class="modal" id="modalDetail" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-head">
+      <h2 id="detailTitle">기프티콘 정보</h2>
+      <button class="icon-btn" type="button" data-close="modalDetail" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close="modalDetail">닫기</button>
+      <button class="btn btn-primary" id="btnDetailEdit" type="button">수정</button>
+    </div>
+  </div>
+</div>
+
+<!-- 잔액 차감 -->
+<div class="modal" id="modalBalance" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="balanceTitle">
+    <div class="modal-head">
+      <h2 id="balanceTitle">잔액 차감</h2>
+      <button class="icon-btn" type="button" data-close="modalBalance" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="balanceBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close="modalBalance">취소</button>
+      <button class="btn btn-primary" id="btnApplyBalance" type="button">차감하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 캘린더 알림 -->
+<div class="modal" id="modalIcs" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="icsTitle">
+    <div class="modal-head">
+      <h2 id="icsTitle">캘린더 만료 알림</h2>
+      <button class="icon-btn" type="button" data-close="modalIcs" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint" style="margin-top:0">알림 받을 시점을 모두 골라 주세요. 알림은 <strong>오전 9시</strong> 기준으로 만들어집니다.</p>
+      <div class="chips" id="icsChips"></div>
+      <div class="chips" style="margin-bottom:6px">
+        <button class="chip" id="chipSplit" type="button" aria-pressed="false">알림마다 일정을 따로 만들기 (구글 캘린더)</button>
+      </div>
+      <p class="hint" style="margin-top:0">구글 캘린더는 한 일정에 알림을 하나만 반영해요. 모든 날짜에 알림을 받으려면 위 옵션을 켜 주세요. 삼성 캘린더·iOS 캘린더는 끈 상태로도 선택한 날짜에 모두 알려 줍니다.</p>
+      <div class="inset-note" style="margin:10px 0 14px">
+        받은 <strong>.ics</strong> 파일을 열면 휴대폰 캘린더(삼성 캘린더·구글 캘린더)에 일정과 알림이 추가됩니다.
+        iPhone에서 파일이 글자로만 보이면, 파일을 저장한 뒤 <strong>캘린더 앱 → 일정 추가 → 파일 가져오기</strong>로 열어 주세요.
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-primary btn-block" id="btnIcsOne" type="button">이 기프티콘 알림 파일 받기</button>
+        <button class="btn btn-soft btn-block" id="btnIcsAll" type="button">미사용 기프티콘 전체 알림 받기</button>
+      </div>
+      <p class="hint" id="icsCountNote"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close="modalIcs">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 백업 / 저장소 -->
+<div class="modal" id="modalData" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
+    <div class="modal-head">
+      <h2 id="dataTitle">백업 · 저장소</h2>
+      <button class="icon-btn" type="button" data-close="modalData" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title" style="margin-top:0">저장 상태</div>
+      <div id="storageBox"></div>
+      <p class="hint" id="storageHint"></p>
+
+      <div class="section-title">JSON 백업</div>
+      <div class="detail-actions">
+        <button class="btn btn-primary btn-block" id="btnBackup" type="button">JSON 파일로 백업하기</button>
+        <button class="btn btn-ghost btn-block" id="btnRestorePick" type="button">백업 파일 불러오기</button>
+      </div>
+      <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+      <div id="restoreChoices"></div>
+      <p class="hint">백업 파일에는 사진과 입력 내용이 모두 들어 있어요. 다른 기기로 옮길 때 사용하세요.</p>
+
+      <div class="section-title">홈 화면에 추가</div>
+      <div class="inset-note" style="margin-bottom:14px">
+        <strong>Android Chrome</strong> — 오른쪽 위 ⋮ → “홈 화면에 추가”<br>
+        <strong>iPhone Safari</strong> — 아래 공유 버튼 → “홈 화면에 추가”<br>
+        추가하면 앱처럼 전체 화면으로 열려요.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close="modalData">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0. 상수
+     ========================================================= */
+  var LS_KEY = 'gifticonManager.v1';
+  var DB_NAME = 'gifticon-manager';
+  var DB_STORE = 'kv';
+  var DB_VER = 1;
+  var OCR_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  var OCR_LANG = 'eng';
+  var SOON_DAYS = 7;
+  var REMINDER_OPTIONS = [
+    { d: 0, label: '당일' },
+    { d: 1, label: '1일 전' },
+    { d: 3, label: '3일 전' },
+    { d: 7, label: '7일 전' },
+    { d: 14, label: '14일 전' },
+    { d: 30, label: '30일 전' }
+  ];
+
+  /* =========================================================
+     1. 상태
+     ========================================================= */
+  var state = {
+    items: [],
+    settings: {
+      reminders: [1, 3, 7],
+      splitAlarms: false,
+      filter: 'all',
+      query: ''
+    },
+    storage: {
+      idb: 'unknown',
+      ls: 'unknown',
+      lsMode: 'full',
+      lastSaved: null
+    },
+    ready: false
+  };
+
+  var ui = {
+    formId: null,      // 수정 중인 항목 id (null이면 신규)
+    formPhoto: null,   // 현재 폼의 사진 dataURL
+    detailId: null,
+    balanceId: null,
+    icsId: null,       // null이면 전체
+    pendingRestore: null
+  };
+
+  /* =========================================================
+     2. 유틸
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+  function uid() {
+    return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function digitsOnly(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function clampInt(v) {
+    var n = parseInt(digitsOnly(v), 10);
+    return isFinite(n) ? n : 0;
+  }
+  function num(n) { return (n == null || n === '') ? '' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function todayDate() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function parseYMD(s) {
+    if (!s || typeof s !== 'string') return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    var d = new Date(y, mo - 1, da);
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+    return d;
+  }
+  function daysUntil(expiry) {
+    var d = parseYMD(expiry);
+    if (!d) return null;
+    return Math.round((d.getTime() - todayDate().getTime()) / 86400000);
+  }
+  function fmtDate(expiry) {
+    var d = parseYMD(expiry);
+    if (!d) return '기한 없음';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function groupCode(code) {
+    var c = digitsOnly(code);
+    if (!c) return '';
+    var out = [], i;
+    for (i = 0; i < c.length; i += 4) out.push(c.slice(i, i + 4));
+    return out.join('-');
+  }
+  function ddayOf(item) {
+    if (item && item.used) return { kind: 'used', label: '사용완료' };
+    var n = daysUntil(item ? item.expiry : '');
+    if (n === null) return { kind: 'none', label: '기한 없음' };
+    if (n < 0) return { kind: 'expired', label: '만료됨' };
+    if (n === 0) return { kind: 'today', label: 'D-DAY' };
+    return { kind: n <= SOON_DAYS ? 'soon' : 'ok', label: 'D-' + n };
+  }
+  function nowISO() { return new Date().toISOString(); }
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    var modalOpen = document.querySelector('.modal:not([hidden])');
+    if (modalOpen) t.classList.add('top'); else t.classList.remove('top');
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function withTimeout(p, ms, label) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        reject(new Error(label || 'timeout'));
+      }, ms);
+      Promise.resolve(p).then(function (v) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(v);
+      }, function (e) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].id === id) return state.items[i];
+    }
+    return null;
+  }
+
+  /* =========================================================
+     3. 사진에서 번호·유효기간 읽기 (전부 기기 안에서)
+     ========================================================= */
+  function validYMD(y, m, d) {
+    if (!(y >= 2015 && y <= 2100)) return false;
+    if (!(m >= 1 && m <= 12)) return false;
+    if (!(d >= 1 && d <= 31)) return false;
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+  function ymd(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+
+  function parseExpiryText(text) {
+    if (!text) return null;
+    var t = String(text).replace(/\r/g, ' ');
+    var found = [];
+    var seen = {};
+    var m;
+
+    function push(idx, y, mo, da) {
+      if (!validYMD(y, mo, da)) return;
+      var key = ymd(y, mo, da);
+      if (seen[key]) return;
+      seen[key] = true;
+      found.push({ ymd: key, at: idx });
+    }
+
+    var re1 = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/g;
+    while ((m = re1.exec(t))) push(m.index, +m[1], +m[2], +m[3]);
+
+    var re2 = /(?:^|[^0-9])(\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})(?![0-9])/g;
+    while ((m = re2.exec(t))) {
+      var yy = +m[1];
+      if (yy < 15 || yy > 35) continue;
+      push(m.index, 2000 + yy, +m[2], +m[3]);
+    }
+
+    var re3 = /(?:^|[^0-9])(20\d{2})(\d{2})(\d{2})(?![0-9])/g;
+    while ((m = re3.exec(t))) push(m.index, +m[1], +m[2], +m[3]);
+
+    var re4 = /(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+    while ((m = re4.exec(t))) push(m.index, +m[1], +m[2], +m[3]);
+
+    // OCR이 구분자를 공백으로 읽은 경우 (2026 12 31)
+    var re5 = /(20\d{2})[ \t]+(\d{1,2})[ \t]+(\d{1,2})(?![0-9])/g;
+    while ((m = re5.exec(t))) push(m.index, +m[1], +m[2], +m[3]);
+
+    if (!found.length) return null;
+
+    var STRONG = /유효기간|유효|만료|사용기한|기한|까지/;
+    for (var i = 0; i < found.length; i++) {
+      var o = found[i];
+      var pre = t.slice(Math.max(0, o.at - 16), o.at);
+      var post = t.slice(o.at, Math.min(t.length, o.at + 26));
+      o.score = 0;
+      if (STRONG.test(pre)) o.score += 5;
+      if (/까지|만료/.test(post)) o.score += 2;
+      if (/교환|제조|발급|주문|결제/.test(pre)) o.score -= 3;
+      o.time = parseYMD(o.ymd).getTime();
+    }
+    found.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return b.time - a.time;
+    });
+    return found[0].ymd;
+  }
+
+  function parseCouponText(text) {
+    if (!text) return null;
+    var t = String(text);
+    var best = null;
+    var re = /(\d[\d \-]{7,29}\d)/g;
+    var m;
+    while ((m = re.exec(t))) {
+      var raw = m[1];
+      var dig = digitsOnly(raw);
+      if (dig.length < 10 || dig.length > 24) continue;
+      var pre = t.slice(Math.max(0, m.index - 24), m.index);
+      var score = 0;
+      if (/바코드|쿠폰|번호|승인|PIN|pin|Code|code|No\.|no\./.test(pre)) score += 4;
+      if (dig.length === 16 || dig.length === 12 || dig.length === 15) score += 1;
+      if (dig.length >= 12) score += 1;
+      if (!best || score > best.score || (score === best.score && dig.length > best.code.length)) {
+        best = { code: dig, score: score };
+      }
+    }
+    return best ? best.code : null;
+  }
+
+  /* =========================================================
+     4. 캘린더(.ics) 만들기
+     ========================================================= */
+  function icsEscape(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+  function utf8Len(ch) {
+    var c = ch.codePointAt ? ch.codePointAt(0) : ch.charCodeAt(0);
+    if (c < 0x80) return 1;
+    if (c < 0x800) return 2;
+    if (c < 0x10000) return 3;
+    return 4;
+  }
+  function icsFold(line) {
+    var out = [], cur = '', n = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var len = utf8Len(ch);
+      var limit = out.length === 0 ? 75 : 74;
+      if (n + len > limit) {
+        out.push(cur);
+        cur = ' ' + ch;
+        n = 1 + len;
+      } else {
+        cur += ch;
+        n += len;
+      }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsDateCompact(ymdStr) { return digitsOnly(ymdStr); }
+  function shiftYMD(ymdStr, delta) {
+    var d = parseYMD(ymdStr);
+    if (!d) return null;
+    var n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  }
+  function nextYMD(ymdStr) { return shiftYMD(ymdStr, 1) || ymdStr; }
+  function icsStamp(date) {
+    return date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) + 'T' +
+      pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + 'Z';
+  }
+  // DTSTART가 자정이므로, 만료 N일 전 오전 9시 = -(N-1)일 15시간
+  function alarmTrigger(day) {
+    if (!day || day <= 0) return 'PT9H';
+    if (day === 1) return '-PT15H';
+    return '-P' + (day - 1) + 'DT15H';
+  }
+
+  function itemTitle(it) {
+    return (it.brand && it.title.indexOf(it.brand) < 0) ? (it.brand + ' · ' + it.title) : it.title;
+  }
+  function itemDesc(it) {
+    var desc = [];
+    desc.push('상품: ' + it.title);
+    if (it.brand) desc.push('브랜드: ' + it.brand);
+    if (it.code) desc.push('쿠폰번호: ' + groupCode(it.code));
+    if (it.amountLeft != null && it.amountLeft !== '') desc.push('남은 금액: ' + num(it.amountLeft) + '원');
+    if (it.memo) desc.push('메모: ' + it.memo);
+    desc.push('유효기간: ' + fmtDate(it.expiry));
+    return desc.join('\n');
+  }
+  function alarmText(it, day) {
+    var when = day === 0 ? '오늘 끝나요' : (day + '일 뒤에 끝나요');
+    return '🎟️ ' + itemTitle(it) + ' 유효기간이 ' + when + ' (' + fmtDate(it.expiry) + ')';
+  }
+
+  function addEvent(L, it, startYmd, alarmDays, stamp, uidSuffix, summaryText, alarmTextFn) {
+    var start = icsDateCompact(startYmd);
+    var end = icsDateCompact(nextYMD(startYmd));
+    L.push('BEGIN:VEVENT');
+    L.push('UID:' + it.id + '-' + start + uidSuffix + '@gifticon-wallet');
+    L.push('DTSTAMP:' + stamp);
+    L.push('DTSTART;VALUE=DATE:' + start);
+    L.push('DTEND;VALUE=DATE:' + end);
+    L.push('SUMMARY:' + icsEscape(summaryText));
+    L.push('DESCRIPTION:' + icsEscape(itemDesc(it)));
+    L.push('CATEGORIES:기프티콘');
+    L.push('TRANSP:TRANSPARENT');
+    for (var k = 0; k < alarmDays.length; k++) {
+      var d = alarmDays[k];
+      L.push('BEGIN:VALARM');
+      L.push('ACTION:DISPLAY');
+      L.push('DESCRIPTION:' + icsEscape(alarmTextFn(d)));
+      L.push('TRIGGER:' + alarmTrigger(d));
+      L.push('END:VALARM');
+    }
+    L.push('END:VEVENT');
+  }
+
+  function buildICS(items, reminderDays, stampDate, opts) {
+    opts = opts || {};
+    var split = !!opts.split;
+    var stamp = icsStamp(stampDate || new Date());
+    var days = (reminderDays && reminderDays.length ? reminderDays.slice() : []);
+    days.sort(function (a, b) { return a - b; });
+    var L = [];
+    L.push('BEGIN:VCALENDAR');
+    L.push('VERSION:2.0');
+    L.push('PRODID:-//Gifticon Wallet//KO');
+    L.push('CALSCALE:GREGORIAN');
+    L.push('METHOD:PUBLISH');
+    L.push('X-WR-CALNAME:기프티콘 만료 알림');
+    L.push('X-WR-TIMEZONE:Asia/Seoul');
+
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!parseYMD(it.expiry)) continue;
+      var title = itemTitle(it);
+      if (split && days.length) {
+        for (var k = 0; k < days.length; k++) {
+          var day = days[k];
+          var startDay = shiftYMD(it.expiry, -day);
+          if (!startDay) continue;
+          (function (dd) {
+            addEvent(L, it, startDay, [0], stamp, '-d' + dd,
+              '🎟️ ' + title + (dd === 0 ? ' \u00b7 오늘 만료' : ' \u00b7 유효기간 D-' + dd),
+              function () { return alarmText(it, dd); });
+          })(day);
+        }
+      } else {
+        addEvent(L, it, it.expiry, days, stamp, '', '🎟️ ' + title + ' 유효기간 만료',
+          function (d) { return alarmText(it, d); });
+      }
+    }
+    L.push('END:VCALENDAR');
+    var out = [];
+    for (var j = 0; j < L.length; j++) out.push(icsFold(L[j]));
+    return out.join('\r\n') + '\r\n';
+  }
+
+  /* =========================================================
+     5. 저장 (IndexedDB + localStorage) + 복구
+     ========================================================= */
+  function envelope() {
+    return {
+      app: 'gifticon-manager',
+      v: 1,
+      savedAt: Date.now(),
+      items: state.items,
+      settings: { reminders: state.settings.reminders.slice() }
+    };
+  }
+
+  function lsRead() {
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.items || typeof o.items.length !== 'number') return null;
+      return o;
+    } catch (e) {
+      return null;
+    }
+  }
+  function lsWrite(env) {
+    if (!window.localStorage) return { ok: false, mode: 'unavailable' };
+    var text;
+    try {
+      text = JSON.stringify(env);
+      window.localStorage.setItem(LS_KEY, text);
+      return { ok: true, mode: 'full' };
+    } catch (e) {
+      // 용량 초과: 사진을 빼고 다시 시도
+      var dropped = 0;
+      try {
+        var slim = JSON.parse(JSON.stringify(env));
+        for (var i = 0; i < slim.items.length; i++) {
+          if (slim.items[i].photo) {
+            slim.items[i].photo = null;
+            slim.items[i].photoOmitted = true;
+            dropped++;
+          }
+        }
+        window.localStorage.setItem(LS_KEY, JSON.stringify(slim));
+        return { ok: true, mode: 'no-photos', dropped: dropped };
+      } catch (e2) {
+        try {
+          window.localStorage.setItem(LS_KEY, JSON.stringify({
+            app: env.app, v: env.v, savedAt: env.savedAt, items: [], settings: env.settings
+          }));
+        } catch (e3) { /* 무시 */ }
+        return { ok: false, mode: 'failed' };
+      }
+    }
+  }
+
+  function openDB() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) return reject(new Error('no-indexeddb'));
+      var req;
+      try { req = window.indexedDB.open(DB_NAME, DB_VER); } catch (e) { return reject(e); }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('idb-open')); };
+      req.onblocked = function () { reject(new Error('idb-blocked')); };
+    });
+  }
+  function idbGet(key) {
+    return openDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(DB_STORE, 'readonly');
+        var st = tx.objectStore(DB_STORE);
+        var req = st.get(key);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { reject(req.error || new Error('idb-get')); };
+      });
+    });
+  }
+  function idbSet(key, val) {
+    return openDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(DB_STORE, 'readwrite');
+        var st = tx.objectStore(DB_STORE);
+        var req = st.put(val, key);
+        req.onsuccess = function () { resolve(true); };
+        req.onerror = function () { reject(req.error || new Error('idb-put')); };
+      });
+    });
+  }
+
+  var saveChain = Promise.resolve();
+  function persist() {
+    var env = envelope();
+    state.storage.lastSaved = env.savedAt;
+
+    var lsr = lsWrite(env);
+    state.storage.ls = lsr.ok ? 'ok' : 'fail';
+    state.storage.lsMode = lsr.mode;
+
+    saveChain = saveChain.then(function () {
+      return idbSet('state', env).then(function () {
+        state.storage.idb = 'ok';
+      }, function () {
+        state.storage.idb = 'fail';
+      });
+    }).then(function () {
+      refreshStorageUI();
+    }).catch(function () { /* 무시 */ });
+    return saveChain;
+  }
+
+  function itemsOf(env) { return (env && env.items && env.items.length) ? env.items : []; }
+
+  function adopt(env, source) {
+    var items = itemsOf(env);
+    state.items = items.map(function (it) { return normalizeItem(it); });
+    if (env.settings && env.settings.reminders && env.settings.reminders.length) {
+      state.settings.reminders = env.settings.reminders.slice();
+    }
+    state.storage.lastSaved = env.savedAt || null;
+    return items.length;
+  }
+
+  function normalizeItem(it) {
+    it = it || {};
+    return {
+      id: it.id || uid(),
+      title: it.title || '이름 없는 기프티콘',
+      brand: it.brand || '',
+      code: digitsOnly(it.code || ''),
+      expiry: parseYMD(it.expiry) ? it.expiry : '',
+      amountTotal: (it.amountTotal === 0 || it.amountTotal) ? +it.amountTotal : null,
+      amountLeft: (it.amountLeft === 0 || it.amountLeft) ? +it.amountLeft : null,
+      used: !!it.used,
+      usedAt: it.usedAt || null,
+      memo: it.memo || '',
+      photo: it.photo || null,
+      photoOmitted: !!it.photoOmitted,
+      createdAt: it.createdAt || nowISO(),
+      updatedAt: it.updatedAt || nowISO()
+    };
+  }
+
+  function loadStored() {
+    var lsEnv = lsRead();
+    var idbEnv = null;
+    var idbFail = false;
+    return idbGet('state').then(function (v) {
+      idbEnv = v && v.items ? v : null;
+    }, function () {
+      idbFail = true;
+      state.storage.idb = 'fail';
+    }).then(function () {
+      var lsCount = itemsOf(lsEnv).length;
+      var idbCount = itemsOf(idbEnv).length;
+
+      if (!lsCount && !idbCount) {
+        state.storage.ls = lsEnv ? 'ok' : (window.localStorage ? 'ok' : 'fail');
+        if (!idbFail) state.storage.idb = 'ok';
+        return null;
+      }
+      // 한쪽만 비어 있으면 다른 쪽에서 복구
+      if (!lsCount && idbCount) {
+        var n1 = adopt(idbEnv, 'idb');
+        var env1 = envelope();
+        env1.savedAt = idbEnv.savedAt || env1.savedAt;
+        lsWrite(env1);
+        state.storage.ls = 'ok';
+        state.storage.idb = 'ok';
+        state.storage.lastSaved = env1.savedAt;
+        return { kind: 'from-idb', count: n1 };
+      }
+      if (lsCount && !idbCount) {
+        var n2 = adopt(lsEnv, 'ls');
+        var env2 = envelope();
+        env2.savedAt = lsEnv.savedAt || env2.savedAt;
+        idbSet('state', env2).then(function () { state.storage.idb = 'ok'; }, function () { state.storage.idb = 'fail'; });
+        state.storage.ls = 'ok';
+        state.storage.lastSaved = env2.savedAt;
+        return { kind: 'from-ls', count: n2 };
+      }
+      // 둘 다 데이터가 있으면 더 최신 저장본을 기준으로 맞춤
+      var lsAt = (lsEnv && lsEnv.savedAt) || 0;
+      var idbAt = (idbEnv && idbEnv.savedAt) || 0;
+      if (lsAt && idbAt && lsAt !== idbAt) {
+        var winner = idbAt >= lsAt ? idbEnv : lsEnv;
+        var loser = idbAt >= lsAt ? 'ls' : 'idb';
+        var n3 = adopt(winner, idbAt >= lsAt ? 'idb' : 'ls');
+        var env3 = envelope();
+        env3.savedAt = winner.savedAt;
+        if (loser === 'ls') {
+          lsWrite(env3);
+        } else {
+          idbSet('state', env3).then(function () { state.storage.idb = 'ok'; }, function () { state.storage.idb = 'fail'; });
+        }
+        state.storage.ls = 'ok';
+        if (!idbFail) state.storage.idb = 'ok';
+        return { kind: loser === 'ls' ? 'sync-to-ls' : 'sync-to-idb', count: n3, winner: idbAt >= lsAt ? 'idb' : 'ls' };
+      }
+      adopt(idbEnv || lsEnv, 'either');
+      state.storage.ls = 'ok';
+      if (!idbFail) state.storage.idb = 'ok';
+      return null;
+    });
+  }
+
+  /* =========================================================
+     6. 사진 처리
+     ========================================================= */
+  function readFileAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(fr.error || new Error('read-fail')); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image-load')); };
+      img.src = src;
+    });
+  }
+  function compressImage(dataUrl) {
+    return loadImage(dataUrl).then(function (img) {
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      if (!w || !h) throw new Error('bad-size');
+      var maxW = 900, maxH = 1200;
+      var scale = Math.min(1, maxW / w, maxH / h);
+      var cw = Math.max(1, Math.round(w * scale));
+      var ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      var out = canvas.toDataURL('image/jpeg', 0.72);
+      if (out.length > 420000) out = canvas.toDataURL('image/jpeg', 0.55);
+      return { dataUrl: out, width: cw, height: ch };
+    });
+  }
+
+  function setScan(text, tone) {
+    var box = $('scanStatus'), dot = $('scanDot'), t = $('scanText');
+    if (!box) return;
+    if (!text) { box.hidden = true; return; }
+    box.hidden = false;
+    t.textContent = text;
+    dot.className = 'scan-dot' + (tone === 'done' ? ' done' : tone === 'warn' ? ' warn' : '');
+  }
+
+  var tesseractLoading = null;
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tesseractLoading) return tesseractLoading;
+    tesseractLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(new Error('ocr-load-timeout'));
+      }, 15000);
+      s.src = OCR_CDN;
+      s.async = true;
+      s.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (window.Tesseract) resolve(window.Tesseract);
+        else reject(new Error('ocr-missing'));
+      };
+      s.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(new Error('ocr-load-fail'));
+      };
+      document.head.appendChild(s);
+    }).catch(function (e) {
+      tesseractLoading = null;
+      throw e;
+    });
+    return tesseractLoading;
+  }
+
+  function detectBarcode(dataUrl) {
+    return loadImage(dataUrl).then(function (img) {
+      if (!window.BarcodeDetector) return { supported: false, code: null };
+      var formats = [];
+      var p = (window.BarcodeDetector.getSupportedFormats)
+        ? window.BarcodeDetector.getSupportedFormats()
+        : Promise.resolve([]);
+      return Promise.resolve(p).then(function (f) {
+        formats = f || [];
+        var opts = formats.length ? { formats: formats } : undefined;
+        var det = new window.BarcodeDetector(opts);
+        return det.detect(img);
+      }).then(function (codes) {
+        if (codes && codes.length) {
+          for (var i = 0; i < codes.length; i++) {
+            var dg = digitsOnly(codes[i].rawValue || '');
+            if (dg.length >= 8) return { supported: true, code: dg, raw: codes[i].rawValue };
+          }
+        }
+        return { supported: true, code: null };
+      }, function () {
+        return { supported: true, code: null };
+      });
+    }, function () {
+      return { supported: false, code: null };
+    });
+  }
+
+  function runOCR(dataUrl, onProgress) {
+    return loadTesseract().then(function (T) {
+      var job = T.recognize(dataUrl, OCR_LANG, {
+        logger: function (m) {
+          if (m && m.status === 'recognizing text' && onProgress) onProgress(m.progress || 0);
+        }
+      });
+      return withTimeout(job, 45000, 'ocr-timeout');
+    }).then(function (res) {
+      return (res && res.data && res.data.text) ? res.data.text : '';
+    });
+  }
+
+  function applyScan(res, opts) {
+    opts = opts || {};
+    var codeField = $('fCode'), expField = $('fExpiry');
+    var filled = [];
+    if (res.code && (!codeField.value || opts.forceCode)) {
+      codeField.value = groupCode(res.code);
+      filled.push('쿠폰번호');
+    }
+    if (res.expiry && (!expField.value || opts.forceExpiry)) {
+      expField.value = res.expiry;
+      filled.push('유효기간 ' + fmtDate(res.expiry));
+    }
+    var msg;
+    if (filled.length) {
+      msg = '사진에서 읽은 값: ' + filled.join(' · ') + '. 필요하면 고쳐 주세요.';
+    } else if (res.code || res.expiry) {
+      msg = '이미 입력된 값이 있어 그대로 두었어요. 필요하던 직접 고쳐 주세요.';
+    } else {
+      msg = '자동으로 읽지 못했어요. 번호와 유효기간을 직접 입력해 주세요.';
+    }
+    if (!opts.quiet) setScan(msg, filled.length ? 'done' : 'warn');
+    if (!codeField.value && !expField.value && !$('fTitle').value) {
+      try { $('fTitle').focus(); } catch (e) { /* 무시 */ }
+    }
+    return msg;
+  }
+
+  function scanPhoto(file, dataUrl) {
+    var res = { code: null, expiry: null, ocr: false };
+    setScan('사진을 준비하는 중…', 'busy');
+    return detectBarcode(dataUrl).then(function (bar) {
+      if (bar.code) res.code = bar.code;
+      if (navigator.onLine === false) {
+        applyScan(res, { quiet: true });
+        setScan('오프라인이라 글자 인식은 건너뛰었어요. ' +
+          (bar.code ? '바코드에서 번호를 읽었습니다.' : '번호와 유효기간을 직접 입력해 주세요.'),
+          bar.code ? 'done' : 'warn');
+        return res;
+      }
+      setScan(bar.code ? '바코드에서 번호를 읽었어요. 사진 속 글자를 확인하는 중…' : '사진 속 글자를 읽는 중… (최대 45초)', 'busy');
+      return runOCR(dataUrl, function (p) {
+        setScan('사진 속 글자를 읽는 중… ' + Math.round(p * 100) + '%', 'busy');
+      }).then(function (text) {
+        res.ocr = true;
+        res.text = text;
+        var code = parseCouponText(text);
+        var exp = parseExpiryText(text);
+        if (!res.code && code) res.code = code;
+        if (exp) res.expiry = exp;
+        applyScan(res);
+        return res;
+      }, function (err) {
+        var reason = (err && err.message) || '';
+        if (reason === 'ocr-load-fail' || reason === 'ocr-load-timeout') {
+          setScan('글자 인식 도구를 불러오지 못했어요(오프라인일 수 있어요). 바코드로 읽은 값만 채웠으니 나머지는 직접 입력해 주세요.', 'warn');
+        } else if (reason === 'ocr-timeout') {
+          setScan('글자 인식이 오래 걸려 멈췄어요. 읽은 값만 채웠으니 나머지는 직접 입력해 주세요.', 'warn');
+        } else {
+          setScan('자동 인식에 실패했어요. 번호와 유효기간을 직접 입력해 주세요.', 'warn');
+        }
+        applyScan(res);
+        return res;
+      });
+    });
+  }
+
+  /* =========================================================
+     7. 목록 렌더
+     ========================================================= */
+  function statusCounts() {
+    var c = { all: state.items.length, avail: 0, soon: 0, used: 0 };
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      var n = daysUntil(it.expiry);
+      if (it.used) { c.used++; continue; }
+      if (n === null || n >= 0) c.avail++;
+      if (n !== null && n >= 0 && n <= SOON_DAYS) c.soon++;
+    }
+    return c;
+  }
+
+  function matchesQuery(it, q) {
+    if (!q) return true;
+    var hay = [it.title, it.brand, groupCode(it.code), it.code, it.memo].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function sortBuckets(items) {
+    var live = [], expired = [], used = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var n = daysUntil(it.expiry);
+      if (it.used) used.push(it);
+      else if (n === null) live.push(it);
+      else if (n < 0) expired.push(it);
+      else live.push(it);
+    }
+    live.sort(function (a, b) {
+      var da = daysUntil(a.expiry), db = daysUntil(b.expiry);
+      if (da === null && db === null) return (b.createdAt || '').localeCompare(a.createdAt || '');
+      if (da === null) return 1;
+      if (db === null) return -1;
+      if (da !== db) return da - db;
+      return (a.title || '').localeCompare(b.title || '');
+    });
+    expired.sort(function (a, b) {
+      return (b.expiry || '').localeCompare(a.expiry || '');
+    });
+    used.sort(function (a, b) {
+      return (b.usedAt || b.updatedAt || '').localeCompare(a.usedAt || a.updatedAt || '');
+    });
+    return { live: live, expired: expired, used: used };
+  }
+
+  function badgeFor(item) {
+    var dd = ddayOf(item);
+    return el('span', 'badge badge-' + dd.kind, dd.label);
+  }
+
+  function buildCard(it) {
+    var dd = ddayOf(it);
+    var card = el('article', 'card' + (it.used ? ' is-used' : ''));
+    card.setAttribute('data-id', it.id);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', it.title + ' 상세 보기');
+
+    var thumb = el('div', 'thumb');
+    if (it.photo) {
+      var img = el('img');
+      img.src = it.photo;
+      img.alt = '';
+      img.loading = 'lazy';
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = '🎟️';
+    }
+    card.appendChild(thumb);
+
+    var main = el('div', 'card-main');
+    var top = el('div', 'card-top');
+    var title = el('h3', 'card-title', it.title);
+    top.appendChild(title);
+    top.appendChild(badgeFor(it));
+    main.appendChild(top);
+
+    var subParts = [];
+    if (it.brand) subParts.push(it.brand);
+    if (it.code) subParts.push(groupCode(it.code));
+    if (!subParts.length) subParts.push('번호 없음');
+    main.appendChild(el('p', 'card-sub', subParts.join(' · ')));
+
+    var meta = el('div', 'card-meta');
+    meta.appendChild(el('span', '', fmtDate(it.expiry) + ' 까지'));
+    if (it.amountTotal != null) {
+      meta.appendChild(el('span', 'badge badge-soft', '잔액 ' + num(it.amountLeft) + '원'));
+    }
+    if (it.memo) meta.appendChild(el('span', 'badge badge-soft', it.memo.length > 18 ? it.memo.slice(0, 18) + '…' : it.memo));
+    main.appendChild(meta);
+
+    var acts = el('div', 'card-actions');
+    var bUse = el('button', 'mini' + (it.used ? '' : ' primary'), it.used ? '사용 취소' : '사용 완료');
+    bUse.type = 'button';
+    bUse.setAttribute('data-act', 'toggle');
+    acts.appendChild(bUse);
+
+    if (it.amountTotal != null || !it.used) {
+      var bBal = el('button', 'mini', '잔액 차감');
+      bBal.type = 'button';
+      bBal.setAttribute('data-act', 'balance');
+      acts.appendChild(bBal);
+    }
+    var bIcs = el('button', 'mini', '알림');
+    bIcs.type = 'button';
+    bIcs.setAttribute('data-act', 'ics');
+    acts.appendChild(bIcs);
+    main.appendChild(acts);
+
+    card.appendChild(main);
+    return card;
+  }
+
+  function sectionHead(text, count) {
+    var h = el('div', 'section-title');
+    h.appendChild(document.createTextNode(text));
+    if (typeof count === 'number') {
+      var b = el('span', 'badge badge-soft', String(count));
+      h.appendChild(b);
+    }
+    return h;
+  }
+
+  function renderList() {
+    var list = $('list');
+    if (!list) return;
+    var q = state.settings.query.trim().toLowerCase();
+    var filter = state.settings.filter;
+    var counts = statusCounts();
+
+    var cntEls = document.querySelectorAll('[data-cnt]');
+    for (var i = 0; i < cntEls.length; i++) {
+      var key = cntEls[i].getAttribute('data-cnt');
+      cntEls[i].textContent = String(counts[key] == null ? 0 : counts[key]);
+    }
+    var tabs = document.querySelectorAll('#tabs .tab');
+    for (var t = 0; t < tabs.length; t++) {
+      var f = tabs[t].getAttribute('data-filter');
+      tabs[t].setAttribute('aria-selected', f === filter ? 'true' : 'false');
+    }
+
+    var filtered = state.items.filter(function (it) {
+      if (!matchesQuery(it, q)) return false;
+      var n = daysUntil(it.expiry);
+      if (filter === 'avail') return !it.used && (n === null || n >= 0);
+      if (filter === 'soon') return !it.used && n !== null && n >= 0 && n <= SOON_DAYS;
+      if (filter === 'used') return !!it.used;
+      return true;
+    });
+
+    while (list.firstChild) list.removeChild(list.firstChild);
+
+    var summary = $('summary');
+    if (summary) {
+      summary.textContent = '사용가능 ' + counts.avail + ' · 임박 ' + counts.soon + ' · 사용완료 ' + counts.used;
+    }
+
+    if (!filtered.length) {
+      var isEmpty = state.items.length === 0;
+      var box = el('div', 'empty');
+      box.appendChild(el('div', 'emoji', isEmpty ? '🎟️' : '🔍'));
+      box.appendChild(el('h3', '', isEmpty ? '아직 등록된 기프티콘이 없어요' : '조건에 맞는 기프티콘이 없어요'));
+      box.appendChild(el('p', '', isEmpty
+        ? '사진을 올리면 바코드 번호와 유효기간을 기기 안에서 읽어 바로 등록해요. 사진 없이 직접 입력할 수도 있어요.'
+        : '검색어나 필터를 바꿔 보세요.'));
+      if (isEmpty) {
+        var b = el('button', 'btn btn-primary', '＋ 첫 기프티콘 등록');
+        b.type = 'button';
+        b.addEventListener('click', function () { openForm(null); });
+        box.appendChild(b);
+      }
+      list.appendChild(box);
+      return;
+    }
+
+    var b = sortBuckets(filtered);
+
+    if (b.live.length) {
+      list.appendChild(sectionHead(filter === 'all' ? '사용 가능' : '기프티콘', b.live.length));
+      b.live.forEach(function (it) { list.appendChild(buildCard(it)); });
+    }
+    if (b.expired.length) {
+      list.appendChild(sectionHead('기간 만료', b.expired.length));
+      b.expired.forEach(function (it) { list.appendChild(buildCard(it)); });
+    }
+    if (b.used.length) {
+      list.appendChild(sectionHead('사용 완료', b.used.length));
+      b.used.forEach(function (it) { list.appendChild(buildCard(it)); });
+    }
+  }
+
+  /* =========================================================
+     8. 모달
+     ========================================================= */
+  function openModal(id) {
+    var m = $(id);
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add('no-scroll');
+    var t = $('toast');
+    if (t && t.classList.contains('show')) t.classList.add('top');
+  }
+  function closeModal(id) {
+    var m = $(id);
+    if (!m) return;
+    m.hidden = true;
+    if (!document.querySelector('.modal:not([hidden])')) {
+      document.body.classList.remove('no-scroll');
+      var t = $('toast');
+      if (t) t.classList.remove('top');
+    }
+  }
+  function closeAll() {
+    var mods = document.querySelectorAll('.modal');
+    for (var i = 0; i < mods.length; i++) mods[i].hidden = true;
+    document.body.classList.remove('no-scroll');
+  }
+
+  /* ---------- 등록/수정 폼 ---------- */
+  function setPhoto(dataUrl) {
+    ui.formPhoto = dataUrl || null;
+    var img = $('photoPreview'), empty = $('photoEmpty');
+    if (dataUrl) {
+      img.src = dataUrl;
+      img.hidden = false;
+      empty.hidden = true;
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+      empty.hidden = false;
+    }
+  }
+
+  function openForm(item) {
+    ui.formId = item ? item.id : null;
+    setPhoto(item && item.photo ? item.photo : null);
+    $('formTitle').textContent = item ? '기프티콘 수정' : '기프티콘 등록';
+    $('fTitle').value = item ? item.title : '';
+    $('fBrand').value = item ? item.brand : '';
+    $('fCode').value = item && item.code ? groupCode(item.code) : '';
+    $('fExpiry').value = item ? item.expiry : '';
+    $('fAmount').value = (item && item.amountTotal != null) ? String(item.amountTotal) : '';
+    $('fMemo').value = item ? item.memo : '';
+    setScan('');
+    openModal('modalForm');
+  }
+
+  function saveForm() {
+    var title = $('fTitle').value.trim();
+    var brand = $('fBrand').value.trim();
+    var code = digitsOnly($('fCode').value);
+    var expiry = $('fExpiry').value;
+    var amountRaw = digitsOnly($('fAmount').value);
+    var memo = $('fMemo').value.trim();
+
+    if (!title) {
+      toast('상품명을 입력해 주세요');
+      try { $('fTitle').focus(); } catch (e) { /* 무시 */ }
+      return;
+    }
+    if (!parseYMD(expiry)) {
+      toast('유효기간을 선택해 주세요');
+      try { $('fExpiry').focus(); } catch (e) { /* 무시 */ }
+      return;
+    }
+    if (code && code.length < 6) {
+      toast('쿠폰번호가 너무 짧아요. 다시 확인해 주세요');
+      return;
+    }
+
+    var amountTotal = amountRaw ? parseInt(amountRaw, 10) : null;
+    var item = ui.formId ? findItem(ui.formId) : null;
+
+    if (item) {
+      item.title = title;
+      item.brand = brand;
+      item.code = code;
+      item.expiry = expiry;
+      item.memo = memo;
+      item.photo = ui.formPhoto;
+      item.photoOmitted = false;
+      if (amountTotal !== null) {
+        if (item.amountTotal === null) item.amountLeft = amountTotal;
+        else if (item.amountLeft > amountTotal) item.amountLeft = amountTotal;
+        item.amountTotal = amountTotal;
+      } else {
+        item.amountTotal = null;
+        item.amountLeft = null;
+      }
+      item.updatedAt = nowISO();
+    } else {
+      item = normalizeItem({
+        id: uid(),
+        title: title,
+        brand: brand,
+        code: code,
+        expiry: expiry,
+        amountTotal: amountTotal,
+        amountLeft: amountTotal,
+        memo: memo,
+        photo: ui.formPhoto,
+        createdAt: nowISO(),
+        updatedAt: nowISO()
+      });
+      state.items.push(item);
+    }
+
+    persist();
+    closeModal('modalForm');
+    renderList();
+    if (ui.detailId === item.id) renderDetail(item);
+    toast(ui.formId ? '수정했어요' : '저장했어요');
+    ui.formId = null;
+  }
+
+  /* ---------- 상세 ---------- */
+  function renderDetail(item) {
+    var body = $('detailBody');
+    if (!body || !item) return;
+    while (body.firstChild) body.removeChild(body.firstChild);
+
+    if (item.photo) {
+      var ph = el('img', 'detail-photo');
+      ph.src = item.photo;
+      ph.alt = item.title + ' 사진';
+      ph.addEventListener('click', function () { ph.classList.toggle('zoomed'); });
+      body.appendChild(ph);
+    }
+
+    body.appendChild(el('h3', 'detail-title', item.title));
+    if (item.brand) body.appendChild(el('p', 'detail-brand', item.brand));
+
+    var chips = el('div', 'detail-chips');
+    chips.appendChild(badgeFor(item));
+    if (item.amountTotal != null) {
+      chips.appendChild(el('span', 'badge badge-soft', '잔액 ' + num(item.amountLeft) + '원 / ' + num(item.amountTotal) + '원'));
+    }
+    body.appendChild(chips);
+
+    var codeBox = el('div', 'code-box');
+    codeBox.appendChild(el('div', 'code-label', '쿠폰번호'));
+    codeBox.appendChild(el('div', 'code-big', item.code ? groupCode(item.code) : '번호 없음'));
+    body.appendChild(codeBox);
+
+    var copy = el('button', 'btn btn-primary btn-block', '쿠폰번호 복사');
+    copy.type = 'button';
+    copy.setAttribute('data-act', 'copy-code');
+    copy.disabled = !item.code;
+    body.appendChild(copy);
+
+    var info = el('div', 'info-list');
+    function row(k, v) {
+      var r = el('div', 'info-row');
+      r.appendChild(el('span', 'k', k));
+      r.appendChild(el('span', 'v', v));
+      info.appendChild(r);
+    }
+    row('유효기간', fmtDate(item.expiry));
+    if (item.amountTotal != null) row('금액', num(item.amountTotal) + '원');
+    if (item.memo) row('메모', item.memo);
+    row('상태', item.used ? '사용 완료' : (ddayOf(item).kind === 'expired' ? '기간 만료' : '사용 가능'));
+    body.appendChild(info);
+
+    var actions = el('div', 'detail-actions');
+    var toggle = el('button', 'btn btn-block ' + (item.used ? 'btn-ghost' : 'btn-soft'),
+      item.used ? '사용 완료 취소' : '사용 완료로 표시');
+    toggle.type = 'button';
+    toggle.setAttribute('data-act', 'toggle');
+    actions.appendChild(toggle);
+
+    var bal = el('button', 'btn btn-ghost btn-block', '잔액 차감');
+    bal.type = 'button';
+    bal.setAttribute('data-act', 'balance');
+    actions.appendChild(bal);
+
+    var ics = el('button', 'btn btn-ghost btn-block', '캘린더 만료 알림 받기 (.ics)');
+    ics.type = 'button';
+    ics.setAttribute('data-act', 'ics');
+    actions.appendChild(ics);
+
+    var del = el('button', 'btn btn-danger btn-block', '삭제');
+    del.type = 'button';
+    del.setAttribute('data-act', 'delete');
+    actions.appendChild(del);
+    body.appendChild(actions);
+
+    var note = el('p', 'hint', '등록일 ' + (item.createdAt || '').slice(0, 10).replace(/-/g, '.'));
+    body.appendChild(note);
+  }
+
+  function openDetail(id) {
+    var item = findItem(id);
+    if (!item) return;
+    ui.detailId = id;
+    renderDetail(item);
+    openModal('modalDetail');
+  }
+
+  function toggleUsed(id) {
+    var item = findItem(id);
+    if (!item) return;
+    item.used = !item.used;
+    item.usedAt = item.used ? nowISO() : null;
+    if (!item.used && item.amountTotal != null && item.amountLeft === 0) item.amountLeft = item.amountTotal;
+    item.updatedAt = nowISO();
+    persist();
+    renderList();
+    if (ui.detailId === id) renderDetail(item);
+    toast(item.used ? '사용 완료로 표시했어요' : '사용 가능으로 되돌렸어요');
+  }
+
+  var deleteArm = { id: null, timer: null };
+  function askDelete(id, btn) {
+    if (deleteArm.id === id) {
+      clearTimeout(deleteArm.timer);
+      deleteArm.id = null;
+      state.items = state.items.filter(function (it) { return it.id !== id; });
+      persist();
+      closeModal('modalDetail');
+      renderList();
+      toast('삭제했어요');
+      return;
+    }
+    deleteArm.id = id;
+    if (btn) btn.textContent = '한 번 더 누르면 삭제됩니다';
+    clearTimeout(deleteArm.timer);
+    deleteArm.timer = setTimeout(function () {
+      deleteArm.id = null;
+      var item = findItem(id);
+      if (item && ui.detailId === id) renderDetail(item);
+    }, 3500);
+  }
+
+  function copyCode(id) {
+    var item = findItem(id);
+    if (!item || !item.code) return;
+    var text = groupCode(item.code);
+    function done() { toast('쿠폰번호를 복사했어요'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done();
+        else toast('복사할 수 없어요. 번호를 길게 눌러 복사해 주세요');
+      } catch (e) {
+        toast('복사할 수 없어요. 번호를 길게 눌러 복사해 주세요');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 잔액 ---------- */
+  function openBalance(id) {
+    var item = findItem(id);
+    if (!item) return;
+    ui.balanceId = id;
+    var body = $('balanceBody');
+    while (body.firstChild) body.removeChild(body.firstChild);
+
+    body.appendChild(el('h3', 'detail-title', item.title));
+    var info = el('div', 'info-list');
+    function row(k, v) {
+      var r = el('div', 'info-row');
+      r.appendChild(el('span', 'k', k));
+      r.appendChild(el('span', 'v', v));
+      info.appendChild(r);
+    }
+    row('유효기간', fmtDate(item.expiry));
+    row('총 금액', item.amountTotal != null ? num(item.amountTotal) + '원' : '미설정');
+    row('남은 금액', item.amountLeft != null ? num(item.amountLeft) + '원' : '미설정');
+    body.appendChild(info);
+
+    if (item.amountTotal == null) {
+      var l1 = el('label', 'field');
+      l1.appendChild(el('span', '', '총 금액 (원)'));
+      var i1 = document.createElement('input');
+      i1.id = 'balTotal';
+      i1.type = 'text';
+      i1.inputMode = 'numeric';
+      i1.placeholder = '예: 10000';
+      l1.appendChild(i1);
+      body.appendChild(l1);
+    }
+
+    var l2 = el('label', 'field');
+    l2.appendChild(el('span', '', '차감할 금액 (원)'));
+    var i2 = document.createElement('input');
+    i2.id = 'balAmount';
+    i2.type = 'text';
+    i2.inputMode = 'numeric';
+    i2.placeholder = '예: 4500';
+    l2.appendChild(i2);
+    body.appendChild(l2);
+
+    var chips = el('div', 'chips');
+    var left = item.amountLeft != null ? item.amountLeft : null;
+    var quick = [1000, 3000, 5000];
+    quick.forEach(function (v) {
+      var c = el('button', 'chip', num(v) + '원');
+      c.type = 'button';
+      c.setAttribute('data-quick', String(v));
+      chips.appendChild(c);
+    });
+    if (left != null) {
+      var cAll = el('button', 'chip', '전액 (' + num(left) + '원)');
+      cAll.type = 'button';
+      cAll.setAttribute('data-quick', String(left));
+      chips.appendChild(cAll);
+    }
+    body.appendChild(chips);
+    body.appendChild(el('p', 'hint', '잔액이 0원이 되면 자동으로 사용 완료로 표시돼요.'));
+
+    openModal('modalBalance');
+  }
+
+  function applyBalance() {
+    var item = findItem(ui.balanceId);
+    if (!item) return;
+    var totalEl = $('balTotal');
+    var amountEl = $('balAmount');
+    var total = totalEl ? parseInt(digitsOnly(totalEl.value), 10) : (item.amountTotal || 0);
+    if (!total || total <= 0) {
+      toast('총 금액을 입력해 주세요');
+      if (totalEl) { try { totalEl.focus(); } catch (e) { /* 무시 */ } }
+      return;
+    }
+    var amount = parseInt(digitsOnly(amountEl.value), 10);
+    if (!amount || amount <= 0) {
+      toast('차감할 금액을 입력해 주세요');
+      try { amountEl.focus(); } catch (e) { /* 무시 */ }
+      return;
+    }
+    if (item.amountTotal == null) {
+      item.amountTotal = total;
+      if (item.amountLeft == null) item.amountLeft = total;
+    }
+    if (item.amountLeft == null) item.amountLeft = item.amountTotal;
+    var base = item.amountLeft;
+    var use = Math.min(amount, base);
+    item.amountLeft = base - use;
+    item.used = false;
+    item.usedAt = null;
+    if (item.amountLeft <= 0) {
+      item.amountLeft = 0;
+      item.used = true;
+      item.usedAt = nowISO();
+      toast('잔액이 0원이 되어 사용 완료로 표시했어요');
+    } else {
+      toast(num(use) + '원 차감 · 남은 ' + num(item.amountLeft) + '원');
+    }
+    item.updatedAt = nowISO();
+    persist();
+    closeModal('modalBalance');
+    renderList();
+    if (ui.detailId === item.id) renderDetail(item);
+  }
+
+  /* ---------- .ics ---------- */
+  function renderIcsChips() {
+    var box = $('icsChips');
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    REMINDER_OPTIONS.forEach(function (opt) {
+      var on = state.settings.reminders.indexOf(opt.d) >= 0;
+      var c = el('button', 'chip', opt.label);
+      c.type = 'button';
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      c.setAttribute('data-day', String(opt.d));
+      box.appendChild(c);
+    });
+    var target = ui.icsId ? findItem(ui.icsId) : null;
+    $('btnIcsOne').hidden = !target;
+    $('btnIcsOne').textContent = target ? ('“' + target.title + '” 알림 파일 받기') : '';
+    var unused = state.items.filter(function (it) { return !it.used && parseYMD(it.expiry); });
+    $('btnIcsAll').textContent = '미사용 ' + unused.length + '개 전체 알림 받기';
+    $('btnIcsAll').disabled = unused.length === 0;
+    var splitChip = $('chipSplit');
+    if (splitChip) splitChip.setAttribute('aria-pressed', state.settings.splitAlarms ? 'true' : 'false');
+    $('icsCountNote').textContent = '선택한 알림: ' + (state.settings.reminders.length
+      ? state.settings.reminders.slice().sort(function (a, b) { return a - b; })
+        .map(function (d) { return d === 0 ? '당일' : d + '일 전'; }).join(', ')
+      : '없음 (캘린더에 일정만 추가됩니다)');
+  }
+
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { URL.revokeObjectURL(url); } catch (e) { /* 무시 */ }
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 5000);
+  }
+
+  function stampName() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  function exportICS(onlyId, split) {
+    var days = state.settings.reminders.slice();
+    var items;
+    if (onlyId) {
+      var one = findItem(onlyId);
+      items = one ? [one] : [];
+    } else {
+      items = state.items.filter(function (it) { return !it.used && parseYMD(it.expiry); });
+    }
+    if (!items.length) {
+      toast('내보낼 기프티콘이 없어요');
+      return;
+    }
+    var text = buildICS(items, days, new Date(), { split: split });
+    var name = 'gifticon-alerts-' + stampName() + (split ? '-by-alarm' : '') +
+      (onlyId ? '-' + items[0].id.slice(-4) : '') + '.ics';
+    downloadText(name, text, 'text/calendar');
+    toast(items.length + '개 알림 파일을 만들었어요 · 받은 파일을 열어 캘린더에 추가하세요');
+  }
+
+  /* ---------- 백업 ---------- */
+  function exportJSON() {
+    var payload = {
+      app: 'gifticon-manager',
+      kind: 'backup',
+      v: 1,
+      exportedAt: nowISO(),
+      items: state.items,
+      settings: { reminders: state.settings.reminders.slice() }
+    };
+    var name = 'gifticon-backup-' + stampName() + '-' + pad2(new Date().getHours()) + pad2(new Date().getMinutes()) + '.json';
+    downloadText(name, JSON.stringify(payload, null, 2), 'application/json');
+    toast(state.items.length + '개 기프티콘을 백업했어요');
+  }
+
+  function readFileAsText(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(fr.error || new Error('read-fail')); };
+      try { fr.readAsText(file, 'utf-8'); } catch (e) { reject(e); }
+    });
+  }
+
+  function readRestoreFile(file) {
+    return readFileAsText(file).then(function (text) {
+      return JSON.parse(String(text).replace(/^\uFEFF/, ''));
+    });
+  }
+
+  function handleRestoreFile(file) {
+    if (!file) return;
+    readRestoreFile(file).then(function (data) {
+      var items = Array.isArray(data) ? data : (data && data.items);
+      if (!items || !items.length) {
+        toast('백업 파일에서 기프티콘을 찾지 못했어요');
+        return;
+      }
+      ui.pendingRestore = items.map(normalizeItem);
+      var box = $('restoreChoices');
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var note = el('div', 'inset-note');
+      note.style.margin = '10px 0';
+      note.textContent = '백업 파일에서 ' + items.length + '개를 찾았어요. 어떻게 불러올까요?';
+      box.appendChild(note);
+      var row = el('div', 'btn-row');
+      var bMerge = el('button', 'btn btn-soft', '기존에 추가');
+      bMerge.type = 'button';
+      bMerge.setAttribute('data-restore', 'merge');
+      var bReplace = el('button', 'btn btn-danger', '전부 바꾸기');
+      bReplace.type = 'button';
+      bReplace.setAttribute('data-restore', 'replace');
+      row.appendChild(bMerge);
+      row.appendChild(bReplace);
+      box.appendChild(row);
+    }, function () {
+      toast('백업 파일을 읽지 못했어요 (JSON 형식인지 확인해 주세요)');
+    });
+  }
+
+  function applyRestore(mode) {
+    var incoming = ui.pendingRestore || [];
+    if (!incoming.length) return;
+    if (mode === 'replace') {
+      state.items = incoming.map(function (it) { return normalizeItem(it); });
+    } else {
+      var byId = {};
+      state.items.forEach(function (it) { byId[it.id] = it; });
+      incoming.forEach(function (it) {
+        var n = normalizeItem(it);
+        var cur = byId[n.id];
+        if (!cur) state.items.push(n);
+        else if ((n.updatedAt || '') > (cur.updatedAt || '')) {
+          var idx = state.items.indexOf(cur);
+          state.items[idx] = n;
+        }
+      });
+    }
+    ui.pendingRestore = null;
+    var box = $('restoreChoices');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    persist();
+    renderList();
+    toast(mode === 'replace' ? '백업으로 전부 교체했어요' : '백업을 기존 목록에 추가했어요');
+  }
+
+  function refreshStorageUI() {
+    var box = $('storageBox');
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+
+    function row(name, stateText, cls) {
+      var r = el('div', 'store-row');
+      r.appendChild(el('span', 'store-name', name));
+      var s = el('span', 'store-state ' + (cls || ''), stateText);
+      r.appendChild(s);
+      box.appendChild(r);
+    }
+    var idbText = state.storage.idb === 'ok' ? '저장됨' : state.storage.idb === 'fail' ? '사용할 수 없음' : '확인 중';
+    var idbCls = state.storage.idb === 'ok' ? '' : state.storage.idb === 'fail' ? 'fail' : 'warn';
+    row('IndexedDB', idbText, idbCls);
+
+    var lsText = state.storage.ls === 'ok'
+      ? (state.storage.lsMode === 'no-photos' ? '저장됨 (사진 제외)' : '저장됨')
+      : state.storage.ls === 'fail' ? '사용할 수 없음' : '확인 중';
+    var lsCls = state.storage.ls === 'ok' ? (state.storage.lsMode === 'no-photos' ? 'warn' : '') : 'fail';
+    row('localStorage', lsText, lsCls);
+
+    var last = state.storage.lastSaved ? new Date(state.storage.lastSaved) : null;
+    row('마지막 저장', last
+      ? (last.getFullYear() + '.' + pad2(last.getMonth() + 1) + '.' + pad2(last.getDate()) + ' ' +
+         pad2(last.getHours()) + ':' + pad2(last.getMinutes()))
+      : '-', last ? '' : 'warn');
+
+    var hint = $('storageHint');
+    if (hint) {
+      var t = '모든 변경은 두 저장소에 동시에 기록돼요. 한쪽이 비어 있으면 앱을 열 때 다른 쪽에서 자동으로 복구합니다.';
+      if (state.storage.lsMode === 'no-photos') {
+        t += ' 저장 공간이 부족해 localStorage에는 사진을 빼고 저장했어요(사진은 IndexedDB에 있습니다). 사진까지 안전하게 보관하려면 JSON 백업을 받아 두세요.';
+      }
+      if (state.storage.idb === 'fail' && state.storage.ls === 'fail') {
+        t = '이 화면에서는 저장소를 쓸 수 없어 입력한 내용이 기억되지 않아요. 받은 파일을 열었다면, Chrome·Safari에서 파일을 열거나 홈 화면에 추가한 뒤 다시 사용해 주세요. 지금 만든 내용은 JSON 백업으로 꼭 남겨 주세요.';
+      } else if (state.storage.idb === 'fail') {
+        t += ' 이 브라우저에서는 IndexedDB를 쓸 수 없어 사본을 하나만 사용합니다.';
+      }
+      hint.textContent = t;
+    }
+  }
+
+  /* =========================================================
+     9. 이벤트
+     ========================================================= */
+  function handleCardAction(act, id, btn) {
+    if (act === 'toggle') toggleUsed(id);
+    else if (act === 'balance') openBalance(id);
+    else if (act === 'ics') { ui.icsId = id; renderIcsChips(); openModal('modalIcs'); }
+    else if (act === 'copy-code') copyCode(id);
+    else if (act === 'delete') askDelete(id, btn);
+  }
+
+  function wire() {
+    $('fab').addEventListener('click', function () { openForm(null); });
+    $('btnData').addEventListener('click', function () { refreshStorageUI(); openModal('modalData'); });
+    $('btnDetailEdit').addEventListener('click', function () {
+      var it = findItem(ui.detailId);
+      if (it) { closeModal('modalDetail'); openForm(it); }
+    });
+
+    var search = $('search');
+    var searchTimer = null;
+    search.addEventListener('input', function () {
+      var v = search.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        state.settings.query = v;
+        renderList();
+      }, 120);
+    });
+
+    $('tabs').addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-filter]') : null;
+      if (!t) return;
+      state.settings.filter = t.getAttribute('data-filter');
+      renderList();
+    });
+
+    $('list').addEventListener('click', function (e) {
+      var actBtn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      var card = e.target && e.target.closest ? e.target.closest('.card') : null;
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      if (actBtn) {
+        e.preventDefault();
+        handleCardAction(actBtn.getAttribute('data-act'), id, actBtn);
+        return;
+      }
+      openDetail(id);
+    });
+    $('list').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target && e.target.closest ? e.target.closest('.card') : null;
+      if (!card || !e.target.classList.contains('card')) return;
+      e.preventDefault();
+      openDetail(card.getAttribute('data-id'));
+    });
+
+    $('detailBody').addEventListener('click', function (e) {
+      var actBtn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!actBtn) return;
+      handleCardAction(actBtn.getAttribute('data-act'), ui.detailId, actBtn);
+    });
+
+    // 닫기 버튼 (모든 모달 공통)
+    document.addEventListener('click', function (e) {
+      var closer = e.target && e.target.closest ? e.target.closest('[data-close]') : null;
+      if (!closer) return;
+      closeModal(closer.getAttribute('data-close'));
+    });
+    // 배경 누르면 닫기
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.classList) return;
+      if (e.target.classList.contains('modal')) {
+        e.target.hidden = true;
+        if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('no-scroll');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll();
+    });
+
+    // 사진 선택
+    $('btnPickPhoto').addEventListener('click', function () { $('fileInput').click(); });
+    $('fileInput').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      handlePhotoFile(file);
+      e.target.value = '';
+    });
+    $('btnClearPhoto').addEventListener('click', function () {
+      setPhoto(null);
+      setScan('');
+    });
+    $('btnSaveItem').addEventListener('click', saveForm);
+
+    // 잔액
+    $('balanceBody').addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('[data-quick]') : null;
+      if (!chip) return;
+      var input = $('balAmount');
+      if (input) input.value = chip.getAttribute('data-quick');
+    });
+    $('btnApplyBalance').addEventListener('click', applyBalance);
+
+    // .ics
+    $('icsChips').addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('[data-day]') : null;
+      if (!chip) return;
+      var d = parseInt(chip.getAttribute('data-day'), 10);
+      var idx = state.settings.reminders.indexOf(d);
+      if (idx >= 0) state.settings.reminders.splice(idx, 1);
+      else state.settings.reminders.push(d);
+      persist();
+      renderIcsChips();
+    });
+    $('btnIcsOne').addEventListener('click', function () { exportICS(ui.icsId, state.settings.splitAlarms); });
+    $('btnIcsAll').addEventListener('click', function () { exportICS(null, state.settings.splitAlarms); });
+    $('chipSplit').addEventListener('click', function () {
+      state.settings.splitAlarms = !state.settings.splitAlarms;
+      renderIcsChips();
+    });
+
+    // 백업 / 복원
+    $('btnBackup').addEventListener('click', exportJSON);
+    $('btnRestorePick').addEventListener('click', function () { $('restoreInput').click(); });
+    $('restoreInput').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (file) handleRestoreFile(file);
+      e.target.value = '';
+    });
+    $('restoreChoices').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-restore]') : null;
+      if (!b) return;
+      applyRestore(b.getAttribute('data-restore'));
+    });
+
+    window.addEventListener('online', function () { toast('다시 연결됐어요'); });
+  }
+
+  function handlePhotoFile(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) {
+      toast('이미지 파일만 선택할 수 있어요');
+      return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      toast('사진이 너무 커요 (30MB 이하)');
+      return;
+    }
+    setScan('사진을 준비하는 중…', 'busy');
+    readFileAsDataURL(file).then(function (dataUrl) {
+      return compressImage(dataUrl);
+    }).then(function (out) {
+      setPhoto(out.dataUrl);
+      return scanPhoto(file, out.dataUrl);
+    }).catch(function () {
+      setScan('사진을 읽지 못했어요. 다른 사진을 고르거나 직접 입력해 주세요.', 'warn');
+    });
+  }
+
+  /* =========================================================
+     10. 시작
+     ========================================================= */
+  function init() {
+    wire();
+    refreshStorageUI();
+    loadStored().then(function (info) {
+      state.ready = true;
+      if (info && info.kind === 'from-idb') {
+        toast('localStorage가 비어 있어 IndexedDB에서 ' + info.count + '개를 복구했어요');
+      } else if (info && info.kind === 'from-ls') {
+        if (state.storage.idb === 'fail') {
+          toast('localStorage에서 ' + info.count + '개를 불러왔어요. 이 브라우저에서는 IndexedDB를 쓸 수 없어 사본을 하나만 씁니다.');
+        } else {
+          toast('IndexedDB가 비어 있어 localStorage에서 ' + info.count + '개를 복구했어요');
+        }
+      } else if (info && info.kind === 'sync-to-ls') {
+        toast('두 저장소 내용이 달라 더 최신 저장본으로 맞췄어요');
+      } else if (info && info.kind === 'sync-to-idb') {
+        toast('두 저장소 내용이 달라 더 최신 저장본으로 맞췄어요');
+      }
+      renderList();
+      refreshStorageUI();
+      if (state.storage.ls === 'fail' && state.storage.idb === 'fail') {
+        setTimeout(function () {
+          toast('저장소를 쓸 수 없어 지금 화면에서만 기억합니다. 파일을 브라우저나 홈 화면에 추가한 뒤 사용해 주세요.');
+        }, 1800);
+      }
+    }, function () {
+      state.ready = true;
+      renderList();
+      refreshStorageUI();
+    });
+
+    // 선택 상태 반영
+    $('fExpiry') && $('fExpiry').addEventListener('change', function () { /* 값은 저장 시 읽음 */ });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 테스트용 노출 (앱 동작에는 영향 없음)
+  window.__gifti = {
+    parseExpiryText: parseExpiryText,
+    parseCouponText: parseCouponText,
+    groupCode: groupCode,
+    daysUntil: daysUntil,
+    ddayOf: ddayOf,
+    buildICS: buildICS,
+    sortBuckets: sortBuckets,
+    normalizeItem: normalizeItem,
+    state: state,
+    renderList: renderList,
+    openDetail: openDetail,
+    openForm: openForm,
+    handleRestoreFile: handleRestoreFile,
+    applyRestore: applyRestore,
+    copyCode: copyCode,
+    saveForm: saveForm,
+    exportICS: exportICS,
+    exportJSON: exportJSON,
+    applyBalance: applyBalance,
+    openBalance: openBalance,
+    toggleUsed: toggleUsed,
+    loadStored: loadStored,
+    persist: persist,
+    init: init
+  };
+})();
+</script>
+</body>
+</html>
