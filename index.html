@@ -1498,8 +1498,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     main.appendChild(el('h3', 'card-title', it.title));
 
     var subParts = [];
-    if (it.brand) subParts.push(it.brand);
     subParts.push(fmtDate(it.expiry) + ' 까지');
+    if (it.brand) subParts.push(it.brand);
     main.appendChild(el('p', 'card-sub', subParts.join(' · ')));
 
     if (it.amountTotal != null) {
